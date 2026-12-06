@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="330" viewBox="0 0 940 330" role="img" aria-label="Cikli i punës me AI: prompt, kod, rishikim, GitHub, Azure" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6b6b"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f6fd6"/></marker></defs>
+<rect width="940" height="330" fill="#ffffff"/>
+<text x="20" y="30" font-size="15" font-weight="600" fill="#1f2328" text-anchor="start">Cikli i punës: AI shkruan, ti vendos</text>
+<rect x="20" y="90" width="112" height="100" rx="8" fill="#ffffff" stroke="#2f6fd6" stroke-width="1.8"/>
+<text x="76" y="118" font-size="13" font-weight="600" fill="#2f6fd6" text-anchor="middle">1 Prompt</text>
+<text x="76" y="144" font-size="10.5" font-weight="400" fill="#59636e" text-anchor="middle">çfarë dhe</text>
+<text x="76" y="160" font-size="10.5" font-weight="400" fill="#59636e" text-anchor="middle">kufizimet</text>
+<line x1="132" y1="140" x2="152" y2="140" stroke="#6b6b6b" stroke-width="1.6" marker-end="url(#m)"/>
+<rect x="152" y="90" width="112" height="100" rx="8" fill="#ffffff" stroke="#2f6fd6" stroke-width="1.8"/>
+<text x="208" y="118" font-size="13" font-weight="600" fill="#2f6fd6" text-anchor="middle">2 Plani</text>
+<text x="208" y="144" font-size="10.5" font-weight="400" fill="#59636e" text-anchor="middle">Copilot propozon</text>
+<text x="208" y="160" font-size="10.5" font-weight="400" fill="#59636e" text-anchor="middle">hapat</text>
+<line x1="264" y1="140" x2="284" y2="140" stroke="#6b6b6b" stroke-width="1.6" marker-end="url(#m)"/>
+<rect x="284" y="90" width="112" height="100" rx="8" fill="#ffffff" stroke="#2f6fd6" stroke-width="1.8"/>
+<text x="340" y="118" font-size="13" font-weight="600" fill="#2f6fd6" text-anchor="middle">3 Kodi</text>
+<text x="340" y="144" font-size="10.5" font-weight="400" fill="#59636e" text-anchor="middle">Agent krijon</text>
+<text x="340" y="160" font-size="10.5" font-weight="400" fill="#59636e" text-anchor="middle">skedarët</text>
+<line x1="396" y1="140" x2="416" y2="140" stroke="#6b6b6b" stroke-width="1.6" marker-end="url(#m)"/>
+<rect x="416" y="90" width="112" height="100" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="472" y="118" font-size="13" font-weight="600" fill="#2e7d32" text-anchor="middle">4 Build + Run</text>
+<text x="472" y="144" font-size="10.5" font-weight="400" fill="#59636e" text-anchor="middle">dotnet build,</text>
+<text x="472" y="160" font-size="10.5" font-weight="400" fill="#59636e" text-anchor="middle">provo në shfletues</text>
+<line x1="528" y1="140" x2="548" y2="140" stroke="#6b6b6b" stroke-width="1.6" marker-end="url(#m)"/>
+<rect x="548" y="90" width="112" height="100" rx="8" fill="#ffffff" stroke="#b26a00" stroke-width="1.8"/>
+<text x="604" y="118" font-size="13" font-weight="600" fill="#b26a00" text-anchor="middle">5 Rishikim</text>
+<text x="604" y="144" font-size="10.5" font-weight="400" fill="#59636e" text-anchor="middle">lexo diff-in,</text>
+<text x="604" y="160" font-size="10.5" font-weight="400" fill="#59636e" text-anchor="middle">korrigjo me prompt</text>
+<line x1="660" y1="140" x2="680" y2="140" stroke="#6b6b6b" stroke-width="1.6" marker-end="url(#m)"/>
+<rect x="680" y="90" width="112" height="100" rx="8" fill="#ffffff" stroke="#1f2328" stroke-width="1.8"/>
+<text x="736" y="118" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">6 GitHub</text>
+<text x="736" y="144" font-size="10.5" font-weight="400" fill="#59636e" text-anchor="middle">commit, push,</text>
+<text x="736" y="160" font-size="10.5" font-weight="400" fill="#59636e" text-anchor="middle">Pull Request</text>
+<line x1="792" y1="140" x2="812" y2="140" stroke="#6b6b6b" stroke-width="1.6" marker-end="url(#m)"/>
+<rect x="812" y="90" width="112" height="100" rx="8" fill="#ffffff" stroke="#2f6fd6" stroke-width="1.8"/>
+<text x="868" y="118" font-size="13" font-weight="600" fill="#2f6fd6" text-anchor="middle">7 Azure</text>
+<text x="868" y="144" font-size="10.5" font-weight="400" fill="#59636e" text-anchor="middle">deploy në</text>
+<text x="868" y="160" font-size="10.5" font-weight="400" fill="#59636e" text-anchor="middle">App Service</text>
+<path d="M 590 190 C 590 250, 340 250, 340 190" fill="none" stroke="#b26a00" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#m)"/>
+<text x="465" y="246" font-size="11" font-weight="400" fill="#b26a00" text-anchor="middle">ka gabim ose nuk të pëlqen? prompt i ri, rishiko përsëri</text>
+<rect x="20" y="270" width="900" height="44" rx="8" fill="#fff8ec" stroke="#b26a00" stroke-width="1.2"/>
+<text x="470" y="297" font-size="12.5" font-weight="600" fill="#b26a00" text-anchor="middle">Rregull: kodi i gjeneruar nga AI është kod i juaji. Nuk e pranoni pa e lexuar dhe pa e provuar.</text>
+</svg>
