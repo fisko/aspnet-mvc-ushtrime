@@ -1,0 +1,26 @@
+@model TodoApp.Models.TodoItem
+@{
+    ViewData["Title"] = "Detyrë e re";
+}
+
+<h1 class="h3">Detyrë e re</h1>
+
+<form asp-action="Create" method="post" style="max-width:520px">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label">Titulli</label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label">Shënime</label>
+        <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Notes" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary">Ruaj</button>
+    <a asp-action="Index" class="btn btn-link">Anulo</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
