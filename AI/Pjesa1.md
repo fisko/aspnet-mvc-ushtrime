@@ -166,7 +166,9 @@ Pastaj **fshije** folderin `MyMvcApp` (ose lëre mënjanë): projektin e vërtet
 
 ### Hapi 5: Zgjidh temën dhe shkruaj promptin e mirë
 
-Çdo student **zgjedh temën e vet** për aplikacionin MVC. Kërkesat minimale:
+Ky hap ka 6 nënhapa. Mos e ngjit asnjë prompt para se të kalosh nënhapat 5a–5d: cilësia e aplikacionit varet nga mendimi **para** promptit.
+
+**5a. Zgjidh temën.** Çdo student **zgjedh temën e vet**. Kërkesat minimale:
 
 - të paktën **një entitet kryesor** me 4+ fusha (p.sh. titull, përshkrim, datë, status);
 - operacionet **CRUD**: listë, shtim, ndryshim, fshirje;
@@ -174,6 +176,36 @@ Pastaj **fshije** folderin `MyMvcApp` (ose lëre mënjanë): projektin e vërtet
 - baza **SQLite** (skedar, pa server).
 
 Ide: lista e librave, inventari i një dyqani, planifikuesi i studimit, listë filmash, ndjekja e shpenzimeve, rezervimi i sallave... Zgjidh diçka që të intereson.
+
+> ⚠️ **Mos zgjidh "Todo" ose "Lista e detyrave".** Është shembulli ynë dhe do ta kenë 30 studentë. Zgjidh diçka personale. Shkruaje temën në Classroom para se të nisësh, që të shmangim temat e njëjta.
+
+✅ **Lista e kontrollit për temën:**
+
+- [ ] Mund ta përshkruaj aplikacionin në **një fjali**.
+- [ ] Ka një entitet kryesor me **4+ fusha**.
+- [ ] Nuk kërkon login, pagesa, email ose API të jashtme.
+- [ ] Nuk është Todo dhe nuk është e njëjtë me temën e një shoku.
+
+**5b. Modeli i të dhënave (shkruaje vetë, në letër ose në Notes).** Para se t'i kërkosh AI-t të shkruajë kod, vendos **ti** çfarë ruan aplikacioni. Plotëso një tabelë si kjo (shembull për "Libra"):
+
+| Fusha | Lloji në C# | Rregulla |
+|---|---|---|
+| Id | `int` | çelësi primar (automatik) |
+| Title | `string` | e detyrueshme, max 150 |
+| Author | `string` | e detyrueshme, max 100 |
+| Year | `int` | midis 1000 dhe 2100 |
+| IsRead | `bool` | parazgjedhja `false` |
+| Notes | `string?` | opsionale, max 500 |
+
+> 💡 **Sqarim:** kjo tabelë të detyron të mendosh për llojet (`string`, `int`, `DateTime`, `bool`) dhe validimin. Nëse nuk e di çfarë ruan aplikacioni yt, as AI nuk mund ta marrë me mend, dhe do të shpikë fusha. Ti je arkitekti; AI është ndërtuesi.
+
+**5c. Prompt i keq kundrejt prompt i mirë.**
+
+| | Prompt i dobët | Prompt i mirë |
+|---|---|---|
+| Teksti | *"Bëj një aplikacion për libra"* | *"Krijo ASP.NET Core 10 MVC me EF Core SQLite për librat: CRUD për `Book` (Title, Author, Year, IsRead, Notes), validim, Bootstrap, tekste në shqip. Trego planin para kodit."* |
+| Çfarë ndodh | AI **hamendëson** teknologjinë, fushat, stilin | AI ka **kontekst të plotë** dhe punon sipas kërkesës |
+| Rezultati | mund të dalë Razor Pages, SQL Server, 3 paketa që s'i do | projekt që përputhet me kërkesën, me plan për t'u korrigjuar |
 
 **Anatomia e një prompti të mirë:**
 
@@ -184,10 +216,44 @@ Ide: lista e librave, inventari i një dyqani, planifikuesi i studimit, listë f
 | **Kërkesat** | "CRUD për `Book` me Title, Author, Year, IsRead, Notes; validim" |
 | **Kufizimet** | "pa autentikim, pa paketa të tjera, tekstet në shqip" |
 | **Rezultati** | "ekzekuto `dotnet build` dhe më trego si ta nisë" |
+| **Kriteri i pranimit** | "Gati kur: build kalon, CRUD punon, validimi shfaq mesazhe" |
 
-**5a. Udhëzimet e projektit.** Para promptit kryesor, krijo skedarin `.github/copilot-instructions.md`. Copilot e lexon **automatikisht** në çdo bisedë dhe mban stilin tënd. Shih shembullin në [`Kodi/TodoApp/.github/copilot-instructions.md`](Kodi/TodoApp/.github/copilot-instructions.md) dhe përshtatja për temën tënde. Mund t'i kërkosh edhe Copilot-it: *"Krijo `.github/copilot-instructions.md` për një projekt ASP.NET Core 10 MVC me SQLite, komente në shqip."*
+**5d. Udhëzimet e projektit.** Para promptit kryesor, krijo skedarin `.github/copilot-instructions.md`. Copilot e lexon **automatikisht** në çdo bisedë dhe mban stilin tënd. Shih shembullin në [`Kodi/TodoApp/.github/copilot-instructions.md`](Kodi/TodoApp/.github/copilot-instructions.md) dhe përshtatja për temën tënde. Mund t'i kërkosh edhe Copilot-it: *"Krijo `.github/copilot-instructions.md` për një projekt ASP.NET Core 10 MVC me SQLite, komente në shqip."*
 
-**5b. Prompti kryesor** (ky është shembull për temën "Todo"; ndërrone me temën tënde):
+**5e. Prompti kryesor.** Ke dy mënyra; mund t'i kombinosh.
+
+**Mënyra 1: Copilot të interviston (rekomandohet).** Para se të shkruash promptin, lëre AI-n të të pyesë:
+
+```
+Dua të krijoj një aplikacion ASP.NET Core 10 MVC me SQLite për temën: [TEMA IME].
+Mos shkruaj kod ende. Më bëj 5 pyetje që të sqarosh kërkesat (fushat, validimi, faqet, stili).
+Pasi të përgjigjem, shkruaj një prompt të plotë që do ta përdor për ta krijuar aplikacionin.
+```
+
+Përgjigju pyetjeve, lexo promptin që të jep dhe **ndryshoje** nëse diçka nuk është ashtu si do ti. Kjo mëson prompt engineering më mirë se çdo shembull.
+
+**Mënyra 2: Shabllon me vende të lira.** Plotëso çdo `[...]` me temën dhe tabelën nga 5b:
+
+```
+Dua të krijoj një aplikacion ASP.NET Core 10 MVC për [QËLLIMI NË NJË FJALI].
+
+Kërkesat:
+- Projekti në folderin e hapur (emri: [EmriAplikacionit]), pa autentikim.
+- Modeli [Entiteti]: [fushat nga tabela jote, me rregullat].
+- Entity Framework Core me SQLite (skedari [emri].db), DbContext, baza krijohet automatikisht.
+- [Entiteti]Controller me listë, krijim, ndryshim dhe fshirje (POST me antiforgery).
+- View-të me Bootstrap, tekstet e ndërfaqes në shqip, faqja kryesore është lista.
+- Komente të shkurtra në shqip aty ku kuptimi nuk është i qartë.
+
+Kufizime: mos shto paketa pa nevojë, mos përdor Razor Pages.
+
+Gati kur: (1) dotnet build kalon pa gabime, (2) mund të shtoj, ndryshoj dhe fshij rekord,
+(3) fushat e detyrueshme shfaqin mesazh gabimi.
+
+Para se të shkruash kod, më trego planin me hapat dhe skedarët që do i krijosh.
+```
+
+**Ilustrim: si duket i plotësuar për temën "Todo"** (ky është vetëm shembull; **mos e kopjo**):
 
 ```
 Dua të krijoj një aplikacion ASP.NET Core 10 MVC për menaxhimin e detyrave (Todo).
@@ -205,6 +271,10 @@ Para se të shkruash kod, më trego planin me hapat dhe skedarët që do i krijo
 ```
 
 > 💡 **Sqarim:** fjalia e fundit ("trego planin para se të shkruash") është shumë e rëndësishme. Të jep mundësi të korrigjosh drejtimin **para** se Copilot të krijojë 15 skedarë që nuk i do. Është më e lirë të ndryshosh një plan sesa një projekt.
+
+**5f. Funksionet e reja kërkohen një nga një.** Pasi aplikacioni bazë punon, **mos** kërko "shto kërkim, faqosje, filtra, login dhe eksport" në një prompt. Kërko një funksion, provoje, bëj commit, dhe vetëm pastaj kërko tjetrin. Kështu, nëse diçka prishet, e di saktësisht shkakun, dhe mund ta kthesh me `Undo` ose `git`.
+
+✅ **Pikë kontrolli e Hapit 5.** Para se të vazhdosh duhet të kesh: (1) temën e miratuar në Classroom, (2) tabelën e fushave, (3) skedarin `.github/copilot-instructions.md`, (4) promptin tënd të gatshëm (nga intervista ose shablloni) që përfshin planin dhe kriterin "Gati kur".
 
 ### Hapi 6: Agent mode: plani, miratimi, krijimi
 
