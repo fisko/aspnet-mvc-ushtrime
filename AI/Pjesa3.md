@@ -66,7 +66,11 @@ Nëse `specify` nuk njihet, ekzekuto `uv tool update-shell`, rihap terminalin dh
 **Kontrolli:** `specify --help` shfaq listën e komandave.
 
 > 📸 **S1: terminali me `uv --version` dhe `specify --help`.**
-> **Çfarë duhet të shohësh:** `uv 0.9.x`, pastaj titulli *GitHub Spec Kit - Spec-Driven Development Toolkit* dhe kutia **Commands** me `init`, `check`, `version`, `integration`, `workflow` etj. Nëse del "command not found", mbyll e hap terminalin ose ekzekuto `uv tool update-shell`.
+> **Çfarë duhet të shohësh:** versionin e `uv`, versionin e `specify`, pastaj titullin *GitHub Spec Kit - Spec-Driven Development Toolkit* dhe kutinë **Commands** me `init`, `check`, `version`, `integration`, `workflow` etj. Nëse del "command not found", mbyll e hap terminalin ose ekzekuto `uv tool update-shell`.
+>
+> ![S1: specify --help](img/pjesa3/p3-s1-specify-help.png)
+>
+> *Dalje reale nga prova me Spec Kit 0.16.2 (versioni yt mund të jetë më i ri).*
 
 ### Hapi 2: Pika e nisjes: aplikacioni nga Pjesa 1
 
@@ -104,18 +108,24 @@ Para se të provojmë SDD, duam një pikë krahasimi.
 2. Në rrënjën e repo-s:
 
    ```powershell
-   specify init --here --force --integration copilot
+   specify init --here --force --integration copilot --script ps
    ```
 
-   `--here` do të thotë "në folderin aktual", `--force` lejon një folder jo bosh. Nuk fshin kodin tënd.
-3. Shiko `git status` dhe `git diff`: ka shtuar folderin `.specify/` dhe skedarët e komandave/skills për Copilot (zakonisht nën `.github/`). **Lexoji** se çfarë u shtua.
+   `--here` do të thotë "në folderin aktual", `--force` lejon një folder jo bosh, `--script ps` zgjedh skriptet PowerShell për Windows (pa të, të pyet në terminal). Nuk fshin kodin tënd dhe nuk e prek `copilot-instructions.md` ekzistues.
+
+   ![specify init: dalja reale](img/pjesa3/p3-s4a-specify-init.png)
+
+   *Dalje reale nga prova mbi TodoApp. Kutia **Agent Folder Security** është paralajmërim i përgjithshëm: skills që shton Spec Kit te `.github/` mund të bëhen commit, por mos ruaj **kurrë** token ose fjalëkalime në `.github/`.*
+3. Shiko `git status`: ka shtuar folderin `.specify/` (shabllonet, skriptet, `memory/constitution.md`) dhe **10 skills** për Copilot te `.github/skills/speckit-*`. **Lexoji** se çfarë u shtua.
 4. Bëj commit: `git add -A` dhe `git commit -m "Shto Spec Kit"`.
 5. Rihap Copilot Chat (ose rinis VS Code) që të shfaqen komandat e reja.
 
 **Kontrolli:** në Chat, shkruaj `/speckit` dhe duhet të shfaqen komandat `speckit-constitution`, `speckit-specify`, `speckit-plan`...
 
-> 📸 **S4: Explorer ose `git status` pas `specify init`.** 📸 **S5: Chat me komandat `/speckit...`.**
-> **Çfarë duhet të shohësh:** në projekt kanë shtuar folderin `.specify/` dhe skedarë të rinj për Copilot (te `.github/`). `git status` i liston si "untracked". Në Chat, kur shkruan `/speckit`, del lista: `constitution`, `specify`, `clarify`, `plan`, `tasks`, `analyze`, `implement`, `converge`.
+> 📸 **S4: `git status` pas `specify init`.** 📸 **S5: Chat me komandat `/speckit...`.**
+> **Çfarë duhet të shohësh:** `git status` liston si të reja (`??`) skedarët `.github/skills/speckit-*/SKILL.md` dhe `.specify/...`, si në foton më poshtë. Në Chat, kur shkruan `/speckit`, del lista: `constitution`, `specify`, `clarify`, `plan`, `tasks`, `analyze`, `checklist`, `implement`, `converge`, `taskstoissues`.
+>
+> ![S4: git status pas specify init](img/pjesa3/p3-s4b-git-status.png)
 
 > 💡 **Sqarim:** komandat `/speckit-...` shkruhen **në Chat të Copilot** (jo në terminal). Në disa versione shkruhen me pikë (`/speckit.specify`). Përdor atë që të sugjeron Chat-i.
 
@@ -132,8 +142,12 @@ validimi bëhet edhe në server; ndryshimet bëhen me degë dhe Pull Request, jo
 
 Lexo skedarin e krijuar (`.specify/memory/constitution.md`). Nëse diçka nuk të pëlqen, ndryshoje ose kërkoji Copilot-it ta rregullojë.
 
+Para komandës, skedari është vetëm **shabllon** me vende bosh në kllapa (`[PROJECT_NAME]`, `[PRINCIPLE_1_NAME]`...):
+
+![constitution.md para komandës: shabllon](img/pjesa3/p3-s6a-constitution-template.png)
+
 > 📸 **S6: prompti i `constitution` dhe `constitution.md` i hapur.**
-> **Çfarë duhet të shohësh:** skedar Markdown me parime të numëruara, secili me fjalinë "duhet" ose "nuk duhet", p.sh. *"Çdo funksion i ri ka teste"*, *"Asnjë sekret në kod"*, *"Kodi është i thjeshtë dhe i lexueshëm"*. Në fund ka version dhe datë. Nëse ka vetëm fjali të përgjithshme si "kod i mirë", kërkoji Copilot-it ta bëjë më konkret.
+> **Çfarë duhet të shohësh:** të gjitha `[...]` janë zëvendësuar me parimet e tua, me tituj (p.sh. *I. Testet*, *II. Asnjë sekret në kod*) dhe fjalët "MUST / duhet". Lart ka një koment *Sync Impact Report*, poshtë **Version** dhe **Ratified** (data). Nëse mbetet ndonjë `[...]` ose ka vetëm fjali të përgjithshme si "kod i mirë", kërkoji Copilot-it ta plotësojë dhe ta bëjë më konkret.
 
 ### Hapi 6: Specify (çfarë dhe pse, pa teknologji)
 
@@ -149,14 +163,14 @@ Aplikacioni duhet të ketë një administrator fillestar, por pa fjalëkalim të
 
 (Përshtate me temën tënde: "rekord" bëje "libër", "film" etj.)
 
-Copilot krijon një degë (nëse e ke shtuar extension-in `git`) ose një folder nën `specs/` me `spec.md`. **Lexoje me kujdes:**
+Copilot krijon një folder nën `specs/` (p.sh. `specs/001-autentikimi/`) me `spec.md` dhe `checklists/requirements.md`. Degë të re krijon vetëm nëse ke shtuar extension-in `git`; përndryshe vazhdon në degën `feature/spec-kit`. **Lexoje me kujdes:**
 
 - historitë e përdoruesit (User Stories) dhe kriteret e pranimit;
 - kërkesat funksionale;
 - rastet kufitare (p.sh. çfarë ndodh nëse përdoruesi fsheh/shfaq vetëm rekordet e tij).
 
 > 📸 **S7: prompti i `specify`.** 📸 **S8: `spec.md` i hapur.**
-> **Çfarë duhet të shohësh:** Copilot krijon një degë dhe folder të ri `specs/001-.../` me `spec.md`. Brenda: **historitë e përdoruesit** ("Si përdorues dua të... që të..."), për secilën **kriteret e pranimit** (Given / When / Then), rastet kufitare dhe, nëse diçka mungon, shënime `[NEEDS CLARIFICATION]`. Spec-i flet për **çfarë**, jo për teknologji.
+> **Çfarë duhet të shohësh:** folderin `specs/001-.../` me `spec.md`. Brenda: **User Scenarios** (historitë e përdoruesit me prioritet P1, P2...), për secilën **Acceptance Scenarios** (Given / When / Then), **Edge Cases**, **Functional Requirements** (FR-001...) dhe **Success Criteria**. Nëse diçka është shumë e paqartë, Copilot shënon deri në 3 `[NEEDS CLARIFICATION]` dhe mund të të pyesë menjëherë me një tabelë opsionesh. Spec-i flet për **çfarë**, jo për teknologji.
 
 > 💡 **Sqarim:** nëse në spec shfaqet teknologji ("përdor JWT", "tabela Users"), ajo është e hershme. Spec-i duhet të flasë me gjuhën e **përdoruesit**, jo të programuesit. Kërkoji Copilot-it: *"Hiq detajet teknike nga spec, ato shkojnë te plani."*
 
@@ -171,7 +185,7 @@ Copilot të bën deri në **5 pyetje** për gjërat e paqarta (p.sh. "A mund të
 Nëse ke mbetur me paqartësi, ekzekuto sërish `/speckit-clarify`.
 
 > 📸 **S9: pyetjet e `clarify` dhe përgjigjet e tua.** 📸 **S10: pjesa e `spec.md` ku u shtua përgjigja.**
-> **Çfarë duhet të shohësh:** Copilot të bën një nga një pyetje të shkurtra me opsione (p.sh. "A mund të regjistrohet kushdo, apo vetëm me ftesë?"), ti zgjedh ose shkruan përgjigje. Pastaj në `spec.md` shfaqet seksion i ri (p.sh. *Clarifications*) me përgjigjet, dhe shënimet `[NEEDS CLARIFICATION]` zhduken.
+> **Çfarë duhet të shohësh:** Copilot të bën **një nga një** pyetje (gjithsej deri në 5), shpesh me opsione A/B/C dhe një opsion të rekomanduar; ti zgjedh ose shkruan përgjigje të shkurtër. Pastaj në `spec.md` shfaqet seksioni `## Clarifications` → `### Session 2026-...` me një rresht *Q: ... → A: ...* për çdo përgjigje, dhe pjesët përkatëse të spec-it përditësohen.
 
 ✅ **Kontroll:** përpara se të planifikosh, lexo `spec.md` si klient: kjo është ajo që dua? Nëse jo, ndryshoje **tani**; është më e lirë se pas kodimit.
 
@@ -186,7 +200,7 @@ nga konfigurimi (user-secrets lokalisht, App Settings në Azure). Teste xUnit p�
 logjikën e autorizimit. Mos ndrysho strukturën ekzistuese pa nevojë.
 ```
 
-Copilot krijon `plan.md` (dhe skedarë ndihmës si `data-model.md`). Kontrollo:
+Copilot krijon `plan.md` dhe skedarë ndihmës në të njëjtin folder: `research.md` (vendimet), `data-model.md` (entitetet), `quickstart.md` (si provohet) dhe ndonjëherë `contracts/`. Kontrollo:
 
 - përdor teknologjinë që kërkove (jo diçka tjetër)?
 - bën migrimin e bazës ekzistuese pa humbur të dhëna?
@@ -213,7 +227,7 @@ Pastaj kërko kontrollin e konsistencës:
 Kjo krahason spec, plan dhe tasks dhe gjen mospërputhje (p.sh. një kërkesë pa detyrë). Rregullo ato që gjen, para se të vazhdosh.
 
 > 📸 **S13: `tasks.md`.** 📸 **S14: raporti i `analyze`.**
-> **Çfarë duhet të shohësh:** `tasks.md` është listë me kuti për t'u shënuar (`- [ ] T001 ...`), e grupuar sipas fazave (setup, teste, histori 1, histori 2...), me rrugën e skedarit për secilën detyrë. `analyze` jep raport me gjetje sipas rëndësisë (p.sh. "kërkesa pa detyrë", "detyrë pa kërkesë") ose thotë që nuk ka mospërputhje. Nuk ndryshon kod.
+> **Çfarë duhet të shohësh:** `tasks.md` është listë me kuti, në formatin `- [ ] T012 [P] [US1] Përshkrimi në rrugë/skedar.cs`: `T012` numri, `[P]` = mund të bëhet paralelisht, `[US1]` = historia e përdoruesit. Detyrat janë të grupuara sipas fazave (Setup, Foundational, User Story 1, 2...). `analyze` jep raport me tabelë gjetjesh sipas rëndësisë (CRITICAL, HIGH, MEDIUM, LOW), p.sh. "kërkesë pa detyrë", ose thotë që nuk ka probleme. Nuk ndryshon asnjë skedar.
 
 ### Hapi 10: Implement dhe Converge
 
@@ -243,7 +257,7 @@ Kur mbaron:
 > - **S17:** faqet *Register* dhe *Login* të ASP.NET Identity; pas hyrjes shfaqet emri/emaili lart djathtas dhe *Logout*.
 > - **S18:** kur përdoruesi A hap/fshin rekordin e përdoruesit B, merr *Access denied* (403) ose faqe "nuk u gjet", jo rekordin.
 > - **S19:** Admini i sheh të gjitha rekordet dhe mund t'i menaxhojë.
-> - **S20:** raport që çdo kërkesë e spec-it ka implementim dhe test, me fjalën **Converged**.
+> - **S20:** nëse gjithçka përputhet: **"✅ Converged — the implementation satisfies the spec, plan, and tasks."** Nëse jo, shton detyra të reja në fund të `tasks.md` dhe të rekomandon `/speckit-implement` sërish.
 
 > 💡 **Sqarim:** `converge` e pyet vetes "a e bën kodi çfarë thotë spec-i?". Nëse jo, ose rregullohet kodi, ose ndryshohet spec-i, por **asnjëherë** nuk lihet mospërputhja pa u vënë re.
 
@@ -341,6 +355,7 @@ Pastaj:
 | Simptoma | Shkaku i mundshëm | Zgjidhja |
 |---|---|---|
 | `specify` nuk njihet | rruga e uv nuk është në PATH | `uv tool update-shell`, rihap terminalin |
+| `specify init` ndalon dhe pret | të pyet për llojin e skripteve | Shto `--script ps` (ose zgjidh `ps` me shigjeta dhe Enter) |
 | Komandat `/speckit-...` nuk shfaqen | Chat nuk i ka ngarkuar | Rihap Chat ose VS Code; kontrollo që je në **Agent**; kontrollo që `specify init` u krye në rrënjën e repo-s |
 | Komandat shkruhen me pikë ose me vizë | version i ndryshëm | Përdor atë që sugjeron Chat-i (`/speckit-` ose `/speckit.`) |
 | Spec-i përmban teknologji | e shkrove në `specify` | Lëre për `plan`; kërko të hiqen detajet teknike nga spec |
