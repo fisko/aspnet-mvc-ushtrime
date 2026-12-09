@@ -65,7 +65,8 @@ Nëse `specify` nuk njihet, ekzekuto `uv tool update-shell`, rihap terminalin dh
 
 **Kontrolli:** `specify --help` shfaq listën e komandave.
 
-📸 **Screenshot S1:** terminali me daljen e `specify --help` (ose `specify --version`) dhe `uv --version`.
+> 📸 **S1: terminali me `uv --version` dhe `specify --help`.**
+> **Çfarë duhet të shohësh:** `uv 0.9.x`, pastaj titulli *GitHub Spec Kit - Spec-Driven Development Toolkit* dhe kutia **Commands** me `init`, `check`, `version`, `integration`, `workflow` etj. Nëse del "command not found", mbyll e hap terminalin ose ekzekuto `uv tool update-shell`.
 
 ### Hapi 2: Pika e nisjes: aplikacioni nga Pjesa 1
 
@@ -94,7 +95,8 @@ Para se të provojmë SDD, duam një pikë krahasimi.
    - çfarë nuk punon ose nuk e deshe?
 5. Bëj commit në degën `vibe/kerkim`, **mos e bashko** në `main`, dhe kthehu: `git checkout main`.
 
-📸 **Screenshot S2:** prompti i drejtpërdrejtë në Chat dhe përgjigjja e Copilot (sa pyetje bëri?). 📸 **S3:** faqja me kërkim/filtrim e provuar në shfletues.
+> 📸 **S2: prompti i drejtpërdrejtë dhe përgjigjja e Copilot.** 📸 **S3: faqja me kërkim/filtrim në shfletues.**
+> **Çfarë duhet të shohësh:** zakonisht Copilot **nis menjëherë** të shkruajë kod, pa pyetur gjë, dhe merr vendime vetë (kërkim në titull apo edhe në përshkrim? me filtër apo pa?). Në shfletues shfaqet një kuti kërkimi që punon, por me supozime që ti nuk i ke kërkuar. Numëro sa pyetje bëri: shpesh zero.
 
 ### Hapi 4: Inicializo Spec Kit në projekt
 
@@ -112,7 +114,8 @@ Para se të provojmë SDD, duam një pikë krahasimi.
 
 **Kontrolli:** në Chat, shkruaj `/speckit` dhe duhet të shfaqen komandat `speckit-constitution`, `speckit-specify`, `speckit-plan`...
 
-📸 **Screenshot S4:** Explorer (ose `git status`) me folderët e shtuar nga Spec Kit (`.specify/`, skedarët e komandave). 📸 **S5:** Chat me listën e komandave `/speckit...`.
+> 📸 **S4: Explorer ose `git status` pas `specify init`.** 📸 **S5: Chat me komandat `/speckit...`.**
+> **Çfarë duhet të shohësh:** në projekt kanë shtuar folderin `.specify/` dhe skedarë të rinj për Copilot (te `.github/`). `git status` i liston si "untracked". Në Chat, kur shkruan `/speckit`, del lista: `constitution`, `specify`, `clarify`, `plan`, `tasks`, `analyze`, `implement`, `converge`.
 
 > 💡 **Sqarim:** komandat `/speckit-...` shkruhen **në Chat të Copilot** (jo në terminal). Në disa versione shkruhen me pikë (`/speckit.specify`). Përdor atë që të sugjeron Chat-i.
 
@@ -129,7 +132,8 @@ validimi bëhet edhe në server; ndryshimet bëhen me degë dhe Pull Request, jo
 
 Lexo skedarin e krijuar (`.specify/memory/constitution.md`). Nëse diçka nuk të pëlqen, ndryshoje ose kërkoji Copilot-it ta rregullojë.
 
-📸 **Screenshot S6:** prompti i `constitution` dhe skedari `constitution.md` i hapur në editor.
+> 📸 **S6: prompti i `constitution` dhe `constitution.md` i hapur.**
+> **Çfarë duhet të shohësh:** skedar Markdown me parime të numëruara, secili me fjalinë "duhet" ose "nuk duhet", p.sh. *"Çdo funksion i ri ka teste"*, *"Asnjë sekret në kod"*, *"Kodi është i thjeshtë dhe i lexueshëm"*. Në fund ka version dhe datë. Nëse ka vetëm fjali të përgjithshme si "kod i mirë", kërkoji Copilot-it ta bëjë më konkret.
 
 ### Hapi 6: Specify (çfarë dhe pse, pa teknologji)
 
@@ -151,7 +155,8 @@ Copilot krijon një degë (nëse e ke shtuar extension-in `git`) ose një folder
 - kërkesat funksionale;
 - rastet kufitare (p.sh. çfarë ndodh nëse përdoruesi fsheh/shfaq vetëm rekordet e tij).
 
-📸 **Screenshot S7:** prompti i `specify` në Chat. 📸 **S8:** `spec.md` i hapur, ku shihen historitë e përdoruesit dhe kriteret e pranimit.
+> 📸 **S7: prompti i `specify`.** 📸 **S8: `spec.md` i hapur.**
+> **Çfarë duhet të shohësh:** Copilot krijon një degë dhe folder të ri `specs/001-.../` me `spec.md`. Brenda: **historitë e përdoruesit** ("Si përdorues dua të... që të..."), për secilën **kriteret e pranimit** (Given / When / Then), rastet kufitare dhe, nëse diçka mungon, shënime `[NEEDS CLARIFICATION]`. Spec-i flet për **çfarë**, jo për teknologji.
 
 > 💡 **Sqarim:** nëse në spec shfaqet teknologji ("përdor JWT", "tabela Users"), ajo është e hershme. Spec-i duhet të flasë me gjuhën e **përdoruesit**, jo të programuesit. Kërkoji Copilot-it: *"Hiq detajet teknike nga spec, ato shkojnë te plani."*
 
@@ -165,7 +170,8 @@ Copilot të bën deri në **5 pyetje** për gjërat e paqarta (p.sh. "A mund të
 
 Nëse ke mbetur me paqartësi, ekzekuto sërish `/speckit-clarify`.
 
-📸 **Screenshot S9:** pyetjet e `clarify` me përgjigjet e tua. 📸 **S10:** pjesa e `spec.md` ku u shtua përgjigja (para dhe pas, nëse mundesh).
+> 📸 **S9: pyetjet e `clarify` dhe përgjigjet e tua.** 📸 **S10: pjesa e `spec.md` ku u shtua përgjigja.**
+> **Çfarë duhet të shohësh:** Copilot të bën një nga një pyetje të shkurtra me opsione (p.sh. "A mund të regjistrohet kushdo, apo vetëm me ftesë?"), ti zgjedh ose shkruan përgjigje. Pastaj në `spec.md` shfaqet seksion i ri (p.sh. *Clarifications*) me përgjigjet, dhe shënimet `[NEEDS CLARIFICATION]` zhduken.
 
 ✅ **Kontroll:** përpara se të planifikosh, lexo `spec.md` si klient: kjo është ajo që dua? Nëse jo, ndryshoje **tani**; është më e lirë se pas kodimit.
 
@@ -187,7 +193,8 @@ Copilot krijon `plan.md` (dhe skedarë ndihmës si `data-model.md`). Kontrollo:
 - ku do të vendosen testet?
 - **ku ruhet fjalëkalimi i administratorit?** (duhet jashtë kodit!)
 
-📸 **Screenshot S11:** prompti i `plan` dhe `plan.md` i hapur. 📸 **S12:** seksioni i planit për administratorin fillestar (provë që fjalëkalimi nuk është në kod).
+> 📸 **S11: prompti i `plan` dhe `plan.md`.** 📸 **S12: seksioni për administratorin fillestar.**
+> **Çfarë duhet të shohësh:** `plan.md` me teknologjinë (ASP.NET Core MVC, Identity, SQLite, xUnit), strukturën e folderëve, modelin e të dhënave dhe vendimet. Te administratori fillestar duhet të shkruhet që kredencialet vijnë nga **user-secrets lokalisht** dhe **App Settings në Azure**, **jo** nga kodi. Nëse sheh fjalëkalim të shkruar, kërkoje ta ndryshojë.
 
 ### Hapi 9: Tasks dhe Analyze
 
@@ -205,7 +212,8 @@ Pastaj kërko kontrollin e konsistencës:
 
 Kjo krahason spec, plan dhe tasks dhe gjen mospërputhje (p.sh. një kërkesë pa detyrë). Rregullo ato që gjen, para se të vazhdosh.
 
-📸 **Screenshot S13:** `tasks.md` me listën e detyrave. 📸 **S14:** raporti i `analyze` (me ato që gjeti dhe çfarë rregullove).
+> 📸 **S13: `tasks.md`.** 📸 **S14: raporti i `analyze`.**
+> **Çfarë duhet të shohësh:** `tasks.md` është listë me kuti për t'u shënuar (`- [ ] T001 ...`), e grupuar sipas fazave (setup, teste, histori 1, histori 2...), me rrugën e skedarit për secilën detyrë. `analyze` jep raport me gjetje sipas rëndësisë (p.sh. "kërkesa pa detyrë", "detyrë pa kërkesë") ose thotë që nuk ka mospërputhje. Nuk ndryshon kod.
 
 ### Hapi 10: Implement dhe Converge
 
@@ -228,7 +236,14 @@ Kur mbaron:
 
    Nëse shton detyra të reja, ekzekuto `/speckit-implement` dhe `/speckit-converge` përsëri, deri sa të raportojë **Converged**.
 
-📸 **Screenshot S15:** Chat gjatë `implement` me një dritare lejeje komande (lexo para se ta lejosh). 📸 **S16:** `dotnet test` me testet e kaluara. 📸 **S17:** faqja e hyrjes/regjistrimit në shfletues. 📸 **S18:** një përdorues i thjeshtë që **nuk mund** të fshijë rekordin e tjetrit (mesazhi ose faqja e refuzimit). 📸 **S19:** pamja si Admin. 📸 **S20:** rezultati i `converge` me "Converged".
+> 📸 **S15: Chat gjatë `implement` me dritaren e lejes.** 📸 **S16: `dotnet test`.** 📸 **S17: hyrja/regjistrimi.** 📸 **S18: përdorues i thjeshtë i refuzuar.** 📸 **S19: pamja si Admin.** 📸 **S20: `converge`.**
+> **Çfarë duhet të shohësh:**
+> - **S15:** Copilot kryen detyrat një nga një, i shënon `[x]` te `tasks.md` dhe kërkon leje për komanda (`dotnet add package`, `dotnet test`). Lexoji para se t'i lejosh.
+> - **S16:** `Passed!  - Failed: 0, Passed: N, Skipped: 0`.
+> - **S17:** faqet *Register* dhe *Login* të ASP.NET Identity; pas hyrjes shfaqet emri/emaili lart djathtas dhe *Logout*.
+> - **S18:** kur përdoruesi A hap/fshin rekordin e përdoruesit B, merr *Access denied* (403) ose faqe "nuk u gjet", jo rekordin.
+> - **S19:** Admini i sheh të gjitha rekordet dhe mund t'i menaxhojë.
+> - **S20:** raport që çdo kërkesë e spec-it ka implementim dhe test, me fjalën **Converged**.
 
 > 💡 **Sqarim:** `converge` e pyet vetes "a e bën kodi çfarë thotë spec-i?". Nëse jo, ose rregullohet kodi, ose ndryshohet spec-i, por **asnjëherë** nuk lihet mospërputhja pa u vënë re.
 
@@ -253,7 +268,8 @@ Kalo përmes `clarify`, `plan`, `tasks`, `implement`. **Krahaso** me shënimet e
 
 Plotëso këtë tabelë, do të të duhet në reflektim. Nuk ka përgjigje "e saktë": për një funksion kaq të vogël, prompti mund të jetë më i shpejtë. Pyetja është **kur** ia vlen SDD.
 
-📸 **Screenshot S21:** tabela A/B e plotësuar. 📸 **S22:** `spec.md` i funksionit të kërkimit (krahaso sa i qartë është me prompt-in e shkurtër të Hapit 3).
+> 📸 **S21: tabela A/B e plotësuar.** 📸 **S22: `spec.md` i funksionit të kërkimit.**
+> **Çfarë duhet të shohësh:** tabela me përgjigje të tua konkrete (numra pyetjesh, minuta, supozime). Zakonisht B bën më shumë pyetje dhe merr më shumë kohë, por ka teste dhe më pak surpriza. `spec.md` i kërkimit ka kritere të qarta (çfarë kërkohet, çfarë ndodh pa rezultat), ndryshe nga prompti i shkurtër i Hapit 3.
 
 ### Hapi 12: CI/CD me GitHub Actions
 
@@ -280,7 +296,12 @@ Pastaj:
 2. Te **Actions** në GitHub shiko ekzekutimin: të gjitha hapat të jenë të gjelbër.
 3. Bëj një ndryshim të vogël (p.sh. një tekst), PR, bashkoje; pas 2–3 minutash ndryshimi duhet të jetë live pa e bërë ti deploy-n.
 
-📸 **Screenshot S23:** skedari `deploy.yml` në GitHub. 📸 **S24:** faqja **Settings → Secrets** (emrat e sekreteve, **jo** vlerat). 📸 **S25:** **Actions** me ekzekutim të gjelbër. 📸 **S26:** ndryshimi i vogël live në Azure pa deploy me dorë.
+> 📸 **S23: `deploy.yml` në GitHub.** 📸 **S24: Settings → Secrets.** 📸 **S25: Actions e gjelbër.** 📸 **S26: ndryshimi live.**
+> **Çfarë duhet të shohësh:**
+> - **S23:** workflow me `on: push` te `main` dhe hapat checkout, setup-dotnet, restore, build, test, publish, deploy. Asnjë fjalëkalim brenda.
+> - **S24:** lista e emrave të sekreteve (p.sh. `AZURE_WEBAPP_PUBLISH_PROFILE`) me "Updated ... ago"; vlerat nuk shfaqen kurrë.
+> - **S25:** ekzekutim me shenjë të gjelbër ✔ dhe të gjitha hapat të kaluar.
+> - **S26:** faqja në `azurewebsites.net` me tekstin e ri, pa bërë deploy me dorë.
 
 ### Hapi 13: Ruaje në GitHub dhe screenshots
 
