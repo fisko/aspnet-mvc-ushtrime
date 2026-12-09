@@ -327,4 +327,4 @@ Sot: kodi ruhet në GitHub me PR dhe pastaj deplojohet manualisht (me Copilot) n
 | Deploy në Azure App Service me Azure MCP | 20% |
 | Reflektimi dhe kuptimi i kodit | 10% |
 
-⬅️ [Kthehu te Pjesa 1](Pjesa1.md)
+⬅️ [Kthehu te Pjesa 1](Pjesa1.md) · ➡️ [Vazhdo me Pjesën 3: Spec-Driven Development](Pjesa3.md)

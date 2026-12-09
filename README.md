@@ -21,7 +21,7 @@ Fakulteti i Shkencave të Informatikës, Universiteti "Nënë Tereza", Shkup · 
 | --- | --- | --- |
 | [WebAPI](MVC5/WebAPI) | Web API për studentë dhe kurse, me dy klientë (jQuery dhe MVC) | MVC 5, Web API 2, EF6, LocalDB, Postman |
 | [University](Core10/University) | Ushtrim gjithëpërfshirës: universiteti, në dy pjesë | ASP.NET Core 10, EF Core 10, Identity, JWT, xUnit, Azure |
-| [AI Development](AI) | MVC me GitHub Copilot, ruajtje me GitHub MCP, deploy me Azure MCP, në dy pjesë | VS Code, Copilot, MCP, ASP.NET Core 10, SQLite, Azure App Service |
+| [AI Development](AI) | MVC me GitHub Copilot, ruajtje me GitHub MCP, deploy me Azure MCP, Spec-Driven Development, në tri pjesë | VS Code, Copilot, MCP, Spec Kit, ASP.NET Core 10, SQLite, Azure App Service, GitHub Actions |
 Ushtrimet e tjera shtohen gjatë semestrit.
 
 ## Kërkesat për MVC 5
@@ -39,6 +39,7 @@ Ushtrimet e tjera shtohen gjatë semestrit.
 
 - VS Code me GitHub Copilot (GitHub Student Pack), .NET 10 SDK, Git
 - Llogari **Azure for Students** me emailin e UNT; Azure CLI dhe azd
+- Python 3.11+ dhe uv (për Spec Kit, Pjesa 3)
 
 ## Struktura
 
@@ -52,6 +53,7 @@ aspnet-mvc-ushtrime/
 ├── AI/
 │   ├── Pjesa1.md                  ← Copilot + GitHub MCP
 │   ├── Pjesa2.md                  ← Azure MCP + deploy
+│   ├── Pjesa3.md                  ← Spec-Driven Development
 │   ├── Kodi/TodoApp/              ← shembull referues
 │   └── img/                       ← diagramet
 └── Core10/

@@ -1,0 +1,422 @@
+# Pjesa 3: Spec-Driven Development (SDD) me GitHub Spec Kit
+
+> **Kohëzgjatja:** rreth 2–2.5 orë · **Parakushte:** Pjesët 1 dhe 2 të kryera (aplikacion MVC në GitHub dhe në Azure)
+
+## Përmbajtja
+
+0. [Hyrje: pse specifikim para kodit?](#0-hyrje-pse-specifikim-para-kodit)
+1. [Hapat](#1-hapat)
+2. [Siguria dhe cilësia](#2-siguria-dhe-cilësia)
+3. [Gabime të shpeshta](#3-gabime-të-shpeshta)
+4. [Pyetje kontrolli](#4-pyetje-kontrolli-pjesa-3)
+5. [Dorëzimi përfundimtar](#5-dorëzimi-përfundimtar)
+
+---
+
+## 0. Hyrje: pse specifikim para kodit?
+
+Në Pjesën 1 punuam me **prompte**: i thoshim AI-t çfarë duam dhe ai shkruante kodin. Kjo funksionon shumë mirë për aplikacione të vogla. Kur funksioni bëhet më i madh (p.sh. **login me role**), një prompt i vetëm nuk mjafton: AI hamendëson shumë gjëra, kërkesat humbasin në bisedë dhe nesër nuk mbahet mend pse u vendos ashtu.
+
+**Spec-Driven Development (SDD)** e kthen rendin: **fillimisht shkruhet specifikimi** (çfarë dhe pse), pastaj plani (si), pastaj detyrat, dhe vetëm në fund kodi. Çdo hap ruhet si skedar `.md` në repo.
+
+![Rrjedha SDD](img/sdd-rrjedha.svg)
+
+| | Prompt i drejtpërdrejtë ("vibe") | Spec-Driven |
+|---|---|---|
+| Pika e nisjes | një prompt | një specifikim i shkruar |
+| Kush vendos detajet? | AI (hamendëson) | ti (në spec), AI të pyet për paqartësitë |
+| Ku ruhen kërkesat? | në bisedë (humbet) | në `spec.md` (në Git) |
+| Verifikimi | "duket mirë" | kriteret e pranimit në spec |
+| Më i mirë për | prototipe të vogla | funksione të mëdha, punë në grup |
+
+**Spec Kit** është mjeti i hapur i GitHub që e ndjek këtë proces me komanda brenda Copilot Chat. Është mjet i ri dhe komandat mund të ndryshojnë; nëse diçka nuk përputhet me këtë tekst, shikoni [dokumentacionin](https://github.github.io/spec-kit/).
+
+**Çfarë do të bëjmë:**
+
+1. e provojmë një funksion të vogël (kërkim dhe filtrim) **me prompt të drejtpërdrejtë**;
+2. e instalojmë Spec Kit në aplikacionin tuaj;
+3. e ndërtojmë funksionin e madh, **login me ASP.NET Core Identity**, me SDD, me **teste xUnit**;
+4. e provojmë të njëjtin funksion të kërkimit **me spec** dhe i krahasojmë;
+5. vendosim **GitHub Actions** që e deplojon në Azure automatikisht.
+
+---
+
+## 1. Hapat
+
+### Hapi 1: Instalo mjetet
+
+Spec Kit ka nevojë për **Python 3.11+** dhe **uv** (menaxher paketash për Python).
+
+```powershell
+winget install Python.Python.3.12
+winget install astral-sh.uv
+```
+
+Mbylle dhe hape terminalin, pastaj:
+
+```powershell
+python --version
+uv --version
+uv tool install specify-cli
+specify --help
+```
+
+Nëse `specify` nuk njihet, ekzekuto `uv tool update-shell`, rihap terminalin dhe provo sërish.
+
+**Kontrolli:** `specify --help` shfaq listën e komandave.
+
+### Hapi 2: Pika e nisjes: aplikacioni nga Pjesa 1
+
+1. Hap folderin e aplikacionit tënd nga Pjesa 1 (ai që është në GitHub dhe në Azure).
+2. Sigurohu që `main` është i pastër dhe i përditësuar: `git status` pa ndryshime, `git pull`.
+3. Kontrollo që punon: `dotnet build` dhe `dotnet run`.
+
+> 💡 **Sqarim:** SDD nuk kërkon që të nisësh nga zero. Spec Kit mund të shtohet në një projekt ekzistues dhe të përdoret për **një ndryshim të kufizuar** (një funksion). Kjo është saktësisht ajo që po bëjmë.
+
+### Hapi 3: Krahasimi A: funksioni i vogël me prompt të drejtpërdrejtë
+
+Para se të provojmë SDD, duam një pikë krahasimi.
+
+1. Krijo degë: `git checkout -b vibe/kerkim`
+2. Hap Copilot Chat në **Agent** dhe shkruaj një prompt të shkurtër, si në Pjesën 1:
+
+   ```
+   Shto kërkim dhe filtrim në faqen kryesore të listës: kërkim sipas tekstit në fushat kryesore dhe një filtër sipas statusit ose kategorisë.
+   ```
+
+3. Lëre të punojë, pastaj `dotnet build` dhe provoje në shfletues.
+4. **Mbaj shënime** (do t'i përdorësh në Hapin 11):
+   - sa pyetje bëri Copilot para se të shkruante? (zakonisht asnjë)
+   - sa skedarë ndryshoi?
+   - çfarë supozoi pa të pyetur? (p.sh. kërkim në cilat fusha, a ndan shkronjat e mëdha/të vogla)
+   - çfarë nuk punon ose nuk e deshe?
+5. Bëj commit në degën `vibe/kerkim`, **mos e bashko** në `main`, dhe kthehu: `git checkout main`.
+
+### Hapi 4: Inicializo Spec Kit në projekt
+
+1. Krijo degë të re: `git checkout -b feature/spec-kit`
+2. Në rrënjën e repo-s:
+
+   ```powershell
+   specify init --here --force --integration copilot
+   ```
+
+   `--here` do të thotë "në folderin aktual", `--force` lejon një folder jo bosh. Nuk fshin kodin tënd.
+3. Shiko `git status` dhe `git diff`: ka shtuar folderin `.specify/` dhe skedarët e komandave/skills për Copilot (zakonisht nën `.github/`). **Lexoji** se çfarë u shtua.
+4. Bëj commit: `git add -A` dhe `git commit -m "Shto Spec Kit"`.
+5. Rihap Copilot Chat (ose rinis VS Code) që të shfaqen komandat e reja.
+
+**Kontrolli:** në Chat, shkruaj `/speckit` dhe duhet të shfaqen komandat `speckit-constitution`, `speckit-specify`, `speckit-plan`...
+
+> 💡 **Sqarim:** komandat `/speckit-...` shkruhen **në Chat të Copilot** (jo në terminal). Në disa versione shkruhen me pikë (`/speckit.specify`). Përdor atë që të sugjeron Chat-i.
+
+### Hapi 5: Constitution (rregullat e projektit)
+
+**Constitution** është një skedar me parimet që AI duhet t'i respektojë gjatë gjithë projektit. Krijohet një herë. Përdor vetëm parime që janë **të vërteta ose që i miraton ti**, jo gjëra të shpikura.
+
+```
+/speckit-constitution Ky projekt është aplikacion ASP.NET Core 10 MVC me SQLite.
+Parime: kodi i qartë me komente në shqip aty ku duhet; çdo funksion i ri ka teste xUnit;
+asnjë sekret (fjalëkalim, çelës) nuk shkruhet në kod ose në repo;
+validimi bëhet edhe në server; ndryshimet bëhen me degë dhe Pull Request, jo direkt në main.
+```
+
+Lexo skedarin e krijuar (`.specify/memory/constitution.md`). Nëse diçka nuk të pëlqen, ndryshoje ose kërkoji Copilot-it ta rregullojë.
+
+### Hapi 6: Specify (çfarë dhe pse, pa teknologji)
+
+Funksioni i madh: **login dhe role**. Shkruaj vetëm **çfarë** duhet të bëjë dhe **pse**; teknologjinë e lëmë për planin.
+
+```
+/speckit-specify Shto autentikim në aplikacion. Vizitorët e paregjistruar mund vetëm
+të shohin listën. Përdoruesit e regjistruar mund të krijojnë, ndryshojnë dhe fshijnë
+rekordet e tyre. Një administrator mund të ndryshojë dhe fshijë rekordet e të gjithëve.
+Përdoruesi mund të regjistrohet, të hyjë dhe të dalë. Çdo rekord i ri ruan kush e ka krijuar.
+Aplikacioni duhet të ketë një administrator fillestar, por pa fjalëkalim të shkruar në kod.
+```
+
+(Përshtate me temën tënde: "rekord" bëje "libër", "film" etj.)
+
+Copilot krijon një degë (nëse e ke shtuar extension-in `git`) ose një folder nën `specs/` me `spec.md`. **Lexoje me kujdes:**
+
+- historitë e përdoruesit (User Stories) dhe kriteret e pranimit;
+- kërkesat funksionale;
+- rastet kufitare (p.sh. çfarë ndodh nëse përdoruesi fsheh/shfaq vetëm rekordet e tij).
+
+> 💡 **Sqarim:** nëse në spec shfaqet teknologji ("përdor JWT", "tabela Users"), ajo është e hershme. Spec-i duhet të flasë me gjuhën e **përdoruesit**, jo të programuesit. Kërkoji Copilot-it: *"Hiq detajet teknike nga spec, ato shkojnë te plani."*
+
+### Hapi 7: Clarify (AI të pyet)
+
+```
+/speckit-clarify
+```
+
+Copilot të bën deri në **5 pyetje** për gjërat e paqarta (p.sh. "A mund të shohin vizitorët edhe emrin e krijuesit?", "Çfarë ndodh kur fshihet një përdorues?"). Përgjigju me mendim, jo me "çfarëdo". Përgjigjet futen në `spec.md`.
+
+Nëse ke mbetur me paqartësi, ekzekuto sërish `/speckit-clarify`.
+
+✅ **Kontroll:** përpara se të planifikosh, lexo `spec.md` si klient: kjo është ajo që dua? Nëse jo, ndryshoje **tani**; është më e lirë se pas kodimit.
+
+### Hapi 8: Plan (si e ndërtojmë)
+
+Këtu futet teknologjia:
+
+```
+/speckit-plan Përdor ASP.NET Core Identity me cookie authentication dhe EF Core me SQLite
+(të njëjtën bazë ekzistuese). Rolet: Admin dhe User. Krijo administratorin fillestar
+nga konfigurimi (user-secrets lokalisht, App Settings në Azure). Teste xUnit për
+logjikën e autorizimit. Mos ndrysho strukturën ekzistuese pa nevojë.
+```
+
+Copilot krijon `plan.md` (dhe skedarë ndihmës si `data-model.md`). Kontrollo:
+
+- përdor teknologjinë që kërkove (jo diçka tjetër)?
+- bën migrimin e bazës ekzistuese pa humbur të dhëna?
+- ku do të vendosen testet?
+- **ku ruhet fjalëkalimi i administratorit?** (duhet jashtë kodit!)
+
+### Hapi 9: Tasks dhe Analyze
+
+```
+/speckit-tasks
+```
+
+Krijohet `tasks.md`: një listë e renditur me detyra të vogla (modeli, migrimi, regjistrimi, hyrja, rolet, testet...). Çdo detyrë duhet të jetë e vogël dhe e verifikueshme.
+
+Pastaj kërko kontrollin e konsistencës:
+
+```
+/speckit-analyze
+```
+
+Kjo krahason spec, plan dhe tasks dhe gjen mospërputhje (p.sh. një kërkesë pa detyrë). Rregullo ato që gjen, para se të vazhdosh.
+
+### Hapi 10: Implement dhe Converge
+
+```
+/speckit-implement
+```
+
+Copilot ekzekuton detyrat një nga një (shkruan kod, teste, ekzekuton `dotnet build` dhe `dotnet test`). **Lexo çdo komandë** para se ta lejosh, si më parë.
+
+Kur mbaron:
+
+1. `dotnet build` dhe `dotnet test`: duhet të kalojnë.
+2. Nise aplikacionin dhe provo vetë: regjistrim, hyrje, dalje; një përdorues i thjeshtë nuk mund të fshijë rekordin e tjetrit; administratori mundet.
+3. Kontrollo që fjalëkalimi i administratorit **nuk gjendet** në asnjë skedar (`git grep -i password`).
+4. Kërko vlerësimin e rezultatit ndaj spec-it:
+
+   ```
+   /speckit-converge
+   ```
+
+   Nëse shton detyra të reja, ekzekuto `/speckit-implement` dhe `/speckit-converge` përsëri, deri sa të raportojë **Converged**.
+
+> 💡 **Sqarim:** `converge` e pyet vetes "a e bën kodi çfarë thotë spec-i?". Nëse jo, ose rregullohet kodi, ose ndryshohet spec-i, por **asnjëherë** nuk lihet mospërputhja pa u vënë re.
+
+### Hapi 11: Krahasimi B: funksioni i vogël me spec
+
+Tani e njëjta gjë si në Hapin 3 (kërkim dhe filtrim), por me SDD, në një degë të re nga `main` (pasi të bashkohet login-i) ose nga `feature/spec-kit`:
+
+```
+/speckit-specify Shto kërkim dhe filtrim në faqen kryesore të listës...
+```
+
+Kalo përmes `clarify`, `plan`, `tasks`, `implement`. **Krahaso** me shënimet e Hapit 3:
+
+| | A: Prompt i drejtpërdrejtë | B: Spec-Driven |
+|---|---|---|
+| Sa pyetje bëri AI? | | |
+| Sa kohë more (përafërsisht)? | | |
+| Çfarë supozoi AI pa pyetur? | | |
+| A ka teste? | | |
+| A përputhet me atë që doja? | | |
+| Çfarë të pëlqeu më shumë? | | |
+
+Plotëso këtë tabelë, do të të duhet në reflektim. Nuk ka përgjigje "e saktë": për një funksion kaq të vogël, prompti mund të jetë më i shpejtë. Pyetja është **kur** ia vlen SDD.
+
+### Hapi 12: CI/CD me GitHub Actions
+
+Deri tani deploy-n e bëmë me dorë, nga Copilot. Në praktikë, çdo bashkim në `main` deplojohet **automatikisht**.
+
+Kërkoji Copilot-it (Agent):
+
+```
+Krijo një workflow GitHub Actions (.github/workflows/deploy.yml) që, në çdo push në main:
+1) bën restore, build dhe dotnet test;
+2) bën dotnet publish -c Release;
+3) e deploj te Web App ekzistues në Azure.
+Mos shkruaj asnjë sekret në skedar. Më trego si ta konfiguroj autentikimin dhe cilat sekrete duhen te GitHub (Settings -> Secrets and variables -> Actions).
+```
+
+Autentikimi në Azure ka dy rrugë:
+
+- **OIDC** (rekomandohet): pa fjalëkalime; Azure i beson workflow-it të repo-s tënde. Mund ta konfigurosh me `azd pipeline config`. Në llogari studenti ndonjëherë dështon për shkak të lejeve në Entra ID.
+- **Publish profile** si **GitHub Secret** (rruga e thjeshtë): shkarkon publish profile nga portali Azure (Web App → *Get publish profile*), e ngjit te **Secrets** si `AZURE_WEBAPP_PUBLISH_PROFILE`. **Kurrë** mos e vendos në repo ose në prompt. Në disa Web App duhet aktivizuar autentikimi bazë (*SCM basic auth*) te Configuration → General settings.
+
+Pastaj:
+
+1. Bëj PR me workflow-n dhe bashkoje.
+2. Te **Actions** në GitHub shiko ekzekutimin: të gjitha hapat të jenë të gjelbër.
+3. Bëj një ndryshim të vogël (p.sh. një tekst), PR, bashkoje; pas 2–3 minutash ndryshimi duhet të jetë live pa e bërë ti deploy-n.
+
+### Hapi 13: Ruaje në GitHub dhe screenshots
+
+1. Bëj commit të të gjitha **specs/**, `.specify/` dhe kodit; PR përmes **GitHub MCP**, si në Pjesën 1.
+2. **Mos fshij folderin `specs/`**: është pjesë e dorëzimit.
+3. Screenshots:
+   1. `constitution.md` i krijuar
+   2. `spec.md` me historitë dhe kriteret e pranimit
+   3. pyetjet e `clarify` dhe përgjigjet e tua
+   4. `plan.md` dhe `tasks.md`
+   5. `dotnet test` me teste të kaluara
+   6. login-i që punon (si përdorues dhe si administrator)
+   7. ekzekutimi i gjelbër i **GitHub Actions**
+   8. tabela e krahasimit A/B e plotësuar
+
+---
+
+## 2. Siguria dhe cilësia
+
+- **Spec-i nuk është zëvendësim për mendimin.** AI mund të shkruajë një spec që duket profesional por është i gabuar. Ti e lexon dhe e miraton.
+- **Fjalëkalimi i administratorit** nuk shkruhet në kod, në spec, në prompt ose në repo. Lokalisht përdor `dotnet user-secrets`; në Azure, **App Settings**.
+- **Publish profile ose çelësat** vetëm te GitHub Secrets, kurrë në skedar.
+- Testet nuk janë dekor: lexo çfarë testojnë. Një test që e pranon gjithçka nuk vlen.
+- Mos përdor "Always allow" për komandat që ndryshojnë Azure ose fshijnë.
+- Autentikimi është pjesa më e ndjeshme e aplikacionit. Mos i beso verbërisht kodit të gjeneruar: kontrollo që faqet e mbrojtura kanë `[Authorize]` dhe që rolet kontrollohen në **server**.
+
+---
+
+## 3. Gabime të shpeshta
+
+| Simptoma | Shkaku i mundshëm | Zgjidhja |
+|---|---|---|
+| `specify` nuk njihet | rruga e uv nuk është në PATH | `uv tool update-shell`, rihap terminalin |
+| Komandat `/speckit-...` nuk shfaqen | Chat nuk i ka ngarkuar | Rihap Chat ose VS Code; kontrollo që je në **Agent**; kontrollo që `specify init` u krye në rrënjën e repo-s |
+| Komandat shkruhen me pikë ose me vizë | version i ndryshëm | Përdor atë që sugjeron Chat-i (`/speckit-` ose `/speckit.`) |
+| Spec-i përmban teknologji | e shkrove në `specify` | Lëre për `plan`; kërko të hiqen detajet teknike nga spec |
+| Spec shumë i përgjithshëm | prompti ishte i shkurtër | Ekzekuto `clarify` dhe përgjigju me detaje |
+| `implement` ndalon në gabim | build ose migrim dështoi | Lexo gabimin, kërko shkakun, mos lejo "rregullim" që fshin testet |
+| Login punon por `Admin` nuk ekziston | administratori fillestar nuk u krijua | Kontrollo konfigurimin (user-secrets lokalisht, App Settings në Azure) |
+| Të dhënat e vjetra humben | migrimi u bë gabim | Bëj kopje të `*.db`, kërko plan migrimi në `plan.md` para `implement` |
+| Actions: `401` ose "login failed" | sekreti mungon ose është i vjetër | Rigjenero publish profile ose konfiguro OIDC; kontrollo emrin e sekretit |
+| Actions kalon por faqja s'ndryshon | po deploj Web App tjetër | Kontrollo emrin e Web App te workflow-i |
+| Bashkim konflikt te `.github/` | Spec Kit dhe workflow shtuan skedarë aty | Zgjidh konfliktin dhe mbaj të dy grupet e skedarëve |
+
+---
+
+## 4. Pyetje kontrolli (Pjesa 3)
+
+**1.** Cili është ndryshimi kryesor mes prompt-it të drejtpërdrejtë dhe SDD?
+
+<details>
+<summary>Përgjigja</summary>
+
+Te prompti i drejtpërdrejtë kërkesat jetojnë në bisedë dhe AI hamendëson detajet. Te SDD kërkesat shkruhen **para kodit** në skedarë (`spec.md`, `plan.md`, `tasks.md`), rishikohen nga ne dhe ruhen në Git. Kodi del nga ato, jo anasjelltas.
+
+</details>
+
+**2.** Çfarë duhet të ketë `spec.md` dhe çfarë nuk duhet?
+
+<details>
+<summary>Përgjigja</summary>
+
+Duhet: **çfarë** dhe **pse**, historitë e përdoruesit, kriteret e pranimit, rastet kufitare. Nuk duhet: teknologjia, klasat, tabelat. Ato shkojnë te `plan.md`.
+
+</details>
+
+**3.** Për çfarë shërben `constitution`?
+
+<details>
+<summary>Përgjigja</summary>
+
+Janë rregullat e qëndrueshme të projektit (cilësia, testet, siguria, stili) që AI i konsideron në çdo hap. E shkruajmë një herë dhe i respektohet gjithë projekti.
+
+</details>
+
+**4.** Pse ekzekutojmë `clarify` para `plan`?
+
+<details>
+<summary>Përgjigja</summary>
+
+Sepse paqartësitë e specifikimit zgjidhen më lirë para se të bëhet plani dhe kodi. Nëse planifikojmë mbi një spec të paqartë, AI do të hamendësojë dhe gabimet shumëfishohen.
+
+</details>
+
+**5.** Çfarë kontrollon `analyze` dhe çfarë `converge`?
+
+<details>
+<summary>Përgjigja</summary>
+
+`analyze` kontrollon **konsistencën e dokumenteve** (spec, plan, tasks) para kodit, p.sh. një kërkesë pa detyrë. `converge` kontrollon **kodin e gatshëm ndaj spec-it** dhe shton detyra nëse diçka mungon.
+
+</details>
+
+**6.** Pse fjalëkalimi i administratorit nuk shkruhet në kod, dhe ku ruhet?
+
+<details>
+<summary>Përgjigja</summary>
+
+Kodi shkon në GitHub dhe mbetet në historik edhe nëse fshihet. Lokalisht ruhet te `dotnet user-secrets`, në Azure te **App Settings** (ose Key Vault në projekte reale).
+
+</details>
+
+**7.** Pse nuk mjafton që `dotnet build` kalon për një funksion login?
+
+<details>
+<summary>Përgjigja</summary>
+
+Build vetëm tregon që kodi kompilohet, jo që autorizimi është i saktë. Duhen teste dhe provë manuale: një përdorues nuk duhet të fshijë rekordin e tjetrit dhe faqet e mbrojtura duhet të kërkojnë hyrje.
+
+</details>
+
+**8.** Cili është përfitimi i CI/CD me GitHub Actions kundrejt deploy-t me dorë?
+
+<details>
+<summary>Përgjigja</summary>
+
+Çdo ndryshim që bashkohet në `main` ndërtohet, testohet dhe deplojohet automatikisht, njësoj çdo herë. Zvogëlon gabimet njerëzore dhe i ndalon ndryshimet që nuk kalojnë testet.
+
+</details>
+
+**9.** Kur ia vlen SDD dhe kur prompti i drejtpërdrejtë?
+
+<details>
+<summary>Përgjigja</summary>
+
+SDD ia vlen për funksione të mëdha ose të rëndësishme (autentikim, pagesa), punë në ekip, ose kur duam gjurmë të vendimeve. Prompti i drejtpërdrejtë mjafton për prototipe dhe ndryshime të vogla e të sigurta.
+
+</details>
+
+**10.** Pse nuk e fshijmë folderin `specs/` pasi përfundon funksioni?
+
+<details>
+<summary>Përgjigja</summary>
+
+Është dokumentacioni i gjallë i **pse** u ndërtua ashtu: kërkesat, vendimet dhe planin. Ndihmon ekipin e ardhshëm dhe AI-n kur funksioni ndryshohet më vonë.
+
+</details>
+
+---
+
+## 5. Dorëzimi përfundimtar
+
+| Çfarë | Detaje |
+|---|---|
+| **Linku i repo-s** | me folderët `specs/` dhe `.specify/`, PR-të e bashkuara dhe workflow-n në `.github/workflows/` |
+| **Linku i aplikacionit në Azure** | me login që punon (jep emrin e një përdoruesi test; **jo** fjalëkalimin e administratorit) |
+| **Screenshots** | 8 të Pjesës 3, plus ato të Pjesëve 1 dhe 2 |
+| **Tabela A/B** | e plotësuar (Hapi 11) |
+| **Reflektim (8–10 fjali)** | kur do përdorje SDD dhe kur prompt të drejtpërdrejtë; çfarë të befasoi te spec-i; çfarë gabonte AI; çfarë korrigjove ti |
+
+**Vlerësimi (orientues):**
+
+| Kriteri | Pesha |
+|---|---|
+| Specifikimi i mirë: spec, clarify, plan, tasks (në repo) | 25% |
+| Funksioni login me role punon dhe është i sigurt | 25% |
+| Teste xUnit që kalojnë dhe kanë kuptim | 15% |
+| CI/CD me GitHub Actions punon | 15% |
+| Krahasimi A/B dhe reflektimi | 20% |
+
+⬅️ [Kthehu te Pjesa 2](Pjesa2.md)

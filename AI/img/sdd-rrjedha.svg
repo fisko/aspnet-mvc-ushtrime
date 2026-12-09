@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="380" viewBox="0 0 1040 380" role="img" aria-label="Rrjedha Spec-Driven Development: constitution, specify, clarify, plan, tasks, implement, converge" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6b6b"/></marker></defs>
+<rect width="1040" height="380" fill="#ffffff"/>
+<text x="20" y="30" font-size="15" font-weight="600" fill="#1f2328">Spec-Driven Development: specifikimi udhëheq kodin</text>
+
+<rect x="20" y="52" width="300" height="24" rx="12" fill="#e8f0fd"/>
+<text x="170" y="69" font-size="12" font-weight="600" fill="#2f6fd6" text-anchor="middle">ÇFARË dhe PSE (ti vendos)</text>
+<rect x="334" y="52" width="360" height="24" rx="12" fill="#fff4e0"/>
+<text x="514" y="69" font-size="12" font-weight="600" fill="#b26a00" text-anchor="middle">SI (teknologjia dhe plani)</text>
+<rect x="708" y="52" width="312" height="24" rx="12" fill="#e7f4e8"/>
+<text x="864" y="69" font-size="12" font-weight="600" fill="#2e7d32" text-anchor="middle">KODI (AI zbaton, ti verifikon)</text>
+
+<rect x="20" y="100" width="130" height="110" rx="8" fill="#ffffff" stroke="#2f6fd6" stroke-width="1.8"/>
+<text x="85" y="126" font-size="13" font-weight="600" fill="#2f6fd6" text-anchor="middle">1 Constitution</text>
+<text x="85" y="152" font-size="10.5" fill="#59636e" text-anchor="middle">rregullat e projektit</text>
+<text x="85" y="168" font-size="10.5" fill="#59636e" text-anchor="middle">(një herë)</text>
+<text x="85" y="192" font-size="10" fill="#8a949e" text-anchor="middle">constitution.md</text>
+<line x1="150" y1="155" x2="166" y2="155" stroke="#6b6b6b" stroke-width="1.6" marker-end="url(#m)"/>
+
+<rect x="170" y="100" width="150" height="110" rx="8" fill="#ffffff" stroke="#2f6fd6" stroke-width="1.8"/>
+<text x="245" y="126" font-size="13" font-weight="600" fill="#2f6fd6" text-anchor="middle">2 Specify</text>
+<text x="245" y="152" font-size="10.5" fill="#59636e" text-anchor="middle">historitë e përdoruesit,</text>
+<text x="245" y="168" font-size="10.5" fill="#59636e" text-anchor="middle">kërkesat</text>
+<text x="245" y="192" font-size="10" fill="#8a949e" text-anchor="middle">spec.md</text>
+<line x1="320" y1="155" x2="336" y2="155" stroke="#6b6b6b" stroke-width="1.6" marker-end="url(#m)"/>
+
+<rect x="340" y="100" width="110" height="110" rx="8" fill="#ffffff" stroke="#b26a00" stroke-width="1.8"/>
+<text x="395" y="126" font-size="13" font-weight="600" fill="#b26a00" text-anchor="middle">3 Clarify</text>
+<text x="395" y="152" font-size="10.5" fill="#59636e" text-anchor="middle">AI të pyet</text>
+<text x="395" y="168" font-size="10.5" fill="#59636e" text-anchor="middle">për paqartësitë</text>
+<text x="395" y="192" font-size="10" fill="#8a949e" text-anchor="middle">spec.md</text>
+<line x1="450" y1="155" x2="466" y2="155" stroke="#6b6b6b" stroke-width="1.6" marker-end="url(#m)"/>
+
+<rect x="470" y="100" width="110" height="110" rx="8" fill="#ffffff" stroke="#b26a00" stroke-width="1.8"/>
+<text x="525" y="126" font-size="13" font-weight="600" fill="#b26a00" text-anchor="middle">4 Plan</text>
+<text x="525" y="152" font-size="10.5" fill="#59636e" text-anchor="middle">teknologjia dhe</text>
+<text x="525" y="168" font-size="10.5" fill="#59636e" text-anchor="middle">arkitektura</text>
+<text x="525" y="192" font-size="10" fill="#8a949e" text-anchor="middle">plan.md</text>
+<line x1="580" y1="155" x2="596" y2="155" stroke="#6b6b6b" stroke-width="1.6" marker-end="url(#m)"/>
+
+<rect x="600" y="100" width="110" height="110" rx="8" fill="#ffffff" stroke="#b26a00" stroke-width="1.8"/>
+<text x="655" y="126" font-size="13" font-weight="600" fill="#b26a00" text-anchor="middle">5 Tasks</text>
+<text x="655" y="152" font-size="10.5" fill="#59636e" text-anchor="middle">lista e detyrave</text>
+<text x="655" y="168" font-size="10.5" fill="#59636e" text-anchor="middle">të vogla</text>
+<text x="655" y="192" font-size="10" fill="#8a949e" text-anchor="middle">tasks.md</text>
+<line x1="710" y1="155" x2="726" y2="155" stroke="#6b6b6b" stroke-width="1.6" marker-end="url(#m)"/>
+
+<rect x="730" y="100" width="130" height="110" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="795" y="126" font-size="13" font-weight="600" fill="#2e7d32" text-anchor="middle">6 Implement</text>
+<text x="795" y="152" font-size="10.5" fill="#59636e" text-anchor="middle">AI shkruan kodin</text>
+<text x="795" y="168" font-size="10.5" fill="#59636e" text-anchor="middle">dhe testet</text>
+<text x="795" y="192" font-size="10" fill="#8a949e" text-anchor="middle">kodi + teste</text>
+<line x1="860" y1="155" x2="876" y2="155" stroke="#6b6b6b" stroke-width="1.6" marker-end="url(#m)"/>
+
+<rect x="880" y="100" width="140" height="110" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="950" y="126" font-size="13" font-weight="600" fill="#2e7d32" text-anchor="middle">7 Converge</text>
+<text x="950" y="152" font-size="10.5" fill="#59636e" text-anchor="middle">kodi përputhet</text>
+<text x="950" y="168" font-size="10.5" fill="#59636e" text-anchor="middle">me spec-in?</text>
+<text x="950" y="192" font-size="10" fill="#8a949e" text-anchor="middle">po / shto detyra</text>
+
+<path d="M950 210 L950 250 L795 250 L795 214" fill="none" stroke="#6b6b6b" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#m)"/>
+<text x="872" y="244" font-size="10.5" fill="#59636e" text-anchor="middle">përsërit deri sa "Converged"</text>
+
+<rect x="20" y="280" width="1000" height="80" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="36" y="304" font-size="12" font-weight="600" fill="#1f2328">Ideja kryesore</text>
+<text x="36" y="326" font-size="11" fill="#59636e">Specifikimi (skedarët .md) është "e vërteta". Nëse kodi nuk përputhet, ndryshojmë specifikimin dhe e rigjenerojmë, jo i ngjitim kodit ndryshime pa kontroll.</text>
+<text x="36" y="346" font-size="11" fill="#59636e">Çdo hap rishikohet nga ti para se të kalosh te tjetri. Skedarët ruhen në GitHub bashkë me kodin.</text>
+</svg>

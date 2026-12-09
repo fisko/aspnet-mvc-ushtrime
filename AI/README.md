@@ -6,6 +6,7 @@ Në këtë ushtrim mësoni të punoni me AI si ndihmës programimi: krijoni një
 |---|---|
 | [Pjesa 1](Pjesa1.md) | Copilot, projekti i parë .NET në VS Code, aplikacioni MVC, GitHub MCP (repo, degë, PR) |
 | [Pjesa 2](Pjesa2.md) | Azure for Students, Azure MCP, deploy në App Service, ri-deploj, pastrimi |
+| [Pjesa 3](Pjesa3.md) | Spec-Driven Development me GitHub Spec Kit: login me role, teste xUnit, GitHub Actions CI/CD |
 
 ## Kërkesat
 
@@ -13,6 +14,7 @@ Në këtë ushtrim mësoni të punoni me AI si ndihmës programimi: krijoni një
 - .NET 10 SDK, Git, C# Dev Kit
 - Llogari **Azure for Students** me emailin e UNT (regjistrohuni nëse nuk e keni)
 - Azure CLI dhe azd (udhëzimet janë në Pjesën 2)
+- Python 3.11+ dhe uv për Spec Kit (udhëzimet janë në Pjesën 3)
 
 ## Tema
 
@@ -24,4 +26,4 @@ Në [Kodi/TodoApp](Kodi/TodoApp) është një aplikacion i gatshëm (Todo), me `
 
 ## Dorëzimi
 
-Linku i repo-s, linku i aplikacionit në Azure, screenshots të prompteve dhe hapave, plus një reflektim të shkurtër. Detajet janë në fund të [Pjesës 2](Pjesa2.md#5-dorëzimi-përfundimtar).
+Linku i repo-s, linku i aplikacionit në Azure, screenshots të prompteve dhe hapave, plus një reflektim të shkurtër. Dorëzimi final (Pjesët 1–3) është në fund të [Pjesës 3](Pjesa3.md#5-dorëzimi-përfundimtar); Pjesa 3 shton folderët `specs/`, tabelën A/B dhe workflow-n e GitHub Actions.
