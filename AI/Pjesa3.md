@@ -65,6 +65,8 @@ Nëse `specify` nuk njihet, ekzekuto `uv tool update-shell`, rihap terminalin dh
 
 **Kontrolli:** `specify --help` shfaq listën e komandave.
 
+📸 **Screenshot S1:** terminali me daljen e `specify --help` (ose `specify --version`) dhe `uv --version`.
+
 ### Hapi 2: Pika e nisjes: aplikacioni nga Pjesa 1
 
 1. Hap folderin e aplikacionit tënd nga Pjesa 1 (ai që është në GitHub dhe në Azure).
@@ -92,6 +94,8 @@ Para se të provojmë SDD, duam një pikë krahasimi.
    - çfarë nuk punon ose nuk e deshe?
 5. Bëj commit në degën `vibe/kerkim`, **mos e bashko** në `main`, dhe kthehu: `git checkout main`.
 
+📸 **Screenshot S2:** prompti i drejtpërdrejtë në Chat dhe përgjigjja e Copilot (sa pyetje bëri?). 📸 **S3:** faqja me kërkim/filtrim e provuar në shfletues.
+
 ### Hapi 4: Inicializo Spec Kit në projekt
 
 1. Krijo degë të re: `git checkout -b feature/spec-kit`
@@ -108,6 +112,8 @@ Para se të provojmë SDD, duam një pikë krahasimi.
 
 **Kontrolli:** në Chat, shkruaj `/speckit` dhe duhet të shfaqen komandat `speckit-constitution`, `speckit-specify`, `speckit-plan`...
 
+📸 **Screenshot S4:** Explorer (ose `git status`) me folderët e shtuar nga Spec Kit (`.specify/`, skedarët e komandave). 📸 **S5:** Chat me listën e komandave `/speckit...`.
+
 > 💡 **Sqarim:** komandat `/speckit-...` shkruhen **në Chat të Copilot** (jo në terminal). Në disa versione shkruhen me pikë (`/speckit.specify`). Përdor atë që të sugjeron Chat-i.
 
 ### Hapi 5: Constitution (rregullat e projektit)
@@ -122,6 +128,8 @@ validimi bëhet edhe në server; ndryshimet bëhen me degë dhe Pull Request, jo
 ```
 
 Lexo skedarin e krijuar (`.specify/memory/constitution.md`). Nëse diçka nuk të pëlqen, ndryshoje ose kërkoji Copilot-it ta rregullojë.
+
+📸 **Screenshot S6:** prompti i `constitution` dhe skedari `constitution.md` i hapur në editor.
 
 ### Hapi 6: Specify (çfarë dhe pse, pa teknologji)
 
@@ -143,6 +151,8 @@ Copilot krijon një degë (nëse e ke shtuar extension-in `git`) ose një folder
 - kërkesat funksionale;
 - rastet kufitare (p.sh. çfarë ndodh nëse përdoruesi fsheh/shfaq vetëm rekordet e tij).
 
+📸 **Screenshot S7:** prompti i `specify` në Chat. 📸 **S8:** `spec.md` i hapur, ku shihen historitë e përdoruesit dhe kriteret e pranimit.
+
 > 💡 **Sqarim:** nëse në spec shfaqet teknologji ("përdor JWT", "tabela Users"), ajo është e hershme. Spec-i duhet të flasë me gjuhën e **përdoruesit**, jo të programuesit. Kërkoji Copilot-it: *"Hiq detajet teknike nga spec, ato shkojnë te plani."*
 
 ### Hapi 7: Clarify (AI të pyet)
@@ -154,6 +164,8 @@ Copilot krijon një degë (nëse e ke shtuar extension-in `git`) ose një folder
 Copilot të bën deri në **5 pyetje** për gjërat e paqarta (p.sh. "A mund të shohin vizitorët edhe emrin e krijuesit?", "Çfarë ndodh kur fshihet një përdorues?"). Përgjigju me mendim, jo me "çfarëdo". Përgjigjet futen në `spec.md`.
 
 Nëse ke mbetur me paqartësi, ekzekuto sërish `/speckit-clarify`.
+
+📸 **Screenshot S9:** pyetjet e `clarify` me përgjigjet e tua. 📸 **S10:** pjesa e `spec.md` ku u shtua përgjigja (para dhe pas, nëse mundesh).
 
 ✅ **Kontroll:** përpara se të planifikosh, lexo `spec.md` si klient: kjo është ajo që dua? Nëse jo, ndryshoje **tani**; është më e lirë se pas kodimit.
 
@@ -175,6 +187,8 @@ Copilot krijon `plan.md` (dhe skedarë ndihmës si `data-model.md`). Kontrollo:
 - ku do të vendosen testet?
 - **ku ruhet fjalëkalimi i administratorit?** (duhet jashtë kodit!)
 
+📸 **Screenshot S11:** prompti i `plan` dhe `plan.md` i hapur. 📸 **S12:** seksioni i planit për administratorin fillestar (provë që fjalëkalimi nuk është në kod).
+
 ### Hapi 9: Tasks dhe Analyze
 
 ```
@@ -190,6 +204,8 @@ Pastaj kërko kontrollin e konsistencës:
 ```
 
 Kjo krahason spec, plan dhe tasks dhe gjen mospërputhje (p.sh. një kërkesë pa detyrë). Rregullo ato që gjen, para se të vazhdosh.
+
+📸 **Screenshot S13:** `tasks.md` me listën e detyrave. 📸 **S14:** raporti i `analyze` (me ato që gjeti dhe çfarë rregullove).
 
 ### Hapi 10: Implement dhe Converge
 
@@ -211,6 +227,8 @@ Kur mbaron:
    ```
 
    Nëse shton detyra të reja, ekzekuto `/speckit-implement` dhe `/speckit-converge` përsëri, deri sa të raportojë **Converged**.
+
+📸 **Screenshot S15:** Chat gjatë `implement` me një dritare lejeje komande (lexo para se ta lejosh). 📸 **S16:** `dotnet test` me testet e kaluara. 📸 **S17:** faqja e hyrjes/regjistrimit në shfletues. 📸 **S18:** një përdorues i thjeshtë që **nuk mund** të fshijë rekordin e tjetrit (mesazhi ose faqja e refuzimit). 📸 **S19:** pamja si Admin. 📸 **S20:** rezultati i `converge` me "Converged".
 
 > 💡 **Sqarim:** `converge` e pyet vetes "a e bën kodi çfarë thotë spec-i?". Nëse jo, ose rregullohet kodi, ose ndryshohet spec-i, por **asnjëherë** nuk lihet mospërputhja pa u vënë re.
 
@@ -234,6 +252,8 @@ Kalo përmes `clarify`, `plan`, `tasks`, `implement`. **Krahaso** me shënimet e
 | Çfarë të pëlqeu më shumë? | | |
 
 Plotëso këtë tabelë, do të të duhet në reflektim. Nuk ka përgjigje "e saktë": për një funksion kaq të vogël, prompti mund të jetë më i shpejtë. Pyetja është **kur** ia vlen SDD.
+
+📸 **Screenshot S21:** tabela A/B e plotësuar. 📸 **S22:** `spec.md` i funksionit të kërkimit (krahaso sa i qartë është me prompt-in e shkurtër të Hapit 3).
 
 ### Hapi 12: CI/CD me GitHub Actions
 
@@ -260,19 +280,27 @@ Pastaj:
 2. Te **Actions** në GitHub shiko ekzekutimin: të gjitha hapat të jenë të gjelbër.
 3. Bëj një ndryshim të vogël (p.sh. një tekst), PR, bashkoje; pas 2–3 minutash ndryshimi duhet të jetë live pa e bërë ti deploy-n.
 
+📸 **Screenshot S23:** skedari `deploy.yml` në GitHub. 📸 **S24:** faqja **Settings → Secrets** (emrat e sekreteve, **jo** vlerat). 📸 **S25:** **Actions** me ekzekutim të gjelbër. 📸 **S26:** ndryshimi i vogël live në Azure pa deploy me dorë.
+
 ### Hapi 13: Ruaje në GitHub dhe screenshots
 
 1. Bëj commit të të gjitha **specs/**, `.specify/` dhe kodit; PR përmes **GitHub MCP**, si në Pjesën 1.
 2. **Mos fshij folderin `specs/`**: është pjesë e dorëzimit.
-3. Screenshots:
-   1. `constitution.md` i krijuar
-   2. `spec.md` me historitë dhe kriteret e pranimit
-   3. pyetjet e `clarify` dhe përgjigjet e tua
-   4. `plan.md` dhe `tasks.md`
-   5. `dotnet test` me teste të kaluara
-   6. login-i që punon (si përdorues dhe si administrator)
-   7. ekzekutimi i gjelbër i **GitHub Actions**
-   8. tabela e krahasimit A/B e plotësuar
+3. Screenshots: gjatë punës ke shënuar **26 pika 📸 (S1–S26)**. Ruaji me emra si `p3-S06-constitution.png`. Minimumi për dorëzim:
+   1. `specify --help` (S1) dhe folderët e shtuar nga Spec Kit (S4)
+   2. `constitution.md` (S6)
+   3. `spec.md` me historitë dhe kriteret e pranimit (S8)
+   4. pyetjet e `clarify` dhe përgjigjet e tua (S9)
+   5. `plan.md` (S11) dhe `tasks.md` (S13)
+   6. raporti i `analyze` (S14)
+   7. `dotnet test` me teste të kaluara (S16)
+   8. login-i si përdorues dhe si administrator (S17, S18, S19)
+   9. `converge` me "Converged" (S20)
+   10. tabela e krahasimit A/B e plotësuar (S21)
+   11. Secrets pa vlera (S24) dhe ekzekutimi i gjelbër i **GitHub Actions** (S25)
+   12. ndryshimi live pas auto-deploy (S26)
+
+   **Këshilla:** prit vetëm pjesën e rëndësishme të ekranit, dhe **mos shfaq kurrë sekrete, fjalëkalime ose publish profile** (fsheh ose mbulo vlerat para se ta ruash foton).
 
 ---
 
@@ -405,7 +433,7 @@ SDD ia vlen për funksione të mëdha ose të rëndësishme (autentikim, pagesa)
 |---|---|
 | **Linku i repo-s** | me folderët `specs/` dhe `.specify/`, PR-të e bashkuara dhe workflow-n në `.github/workflows/` |
 | **Linku i aplikacionit në Azure** | me login që punon (jep emrin e një përdoruesi test; **jo** fjalëkalimin e administratorit) |
-| **Screenshots** | 8 të Pjesës 3, plus ato të Pjesëve 1 dhe 2 |
+| **Screenshots** | minimumi 17 të Pjesës 3 (nga S1–S26, shih Hapin 13), plus ato të Pjesëve 1 dhe 2 |
 | **Tabela A/B** | e plotësuar (Hapi 11) |
 | **Reflektim (8–10 fjali)** | kur do përdorje SDD dhe kur prompt të drejtpërdrejtë; çfarë të befasoi te spec-i; çfarë gabonte AI; çfarë korrigjove ti |
 
