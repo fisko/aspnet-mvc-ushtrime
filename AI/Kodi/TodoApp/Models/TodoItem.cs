@@ -11,7 +11,7 @@ public class TodoItem
     [StringLength(100, ErrorMessage = "Titulli mund të ketë maksimumi 100 shkronja")]
     public string Title { get; set; } = "";
 
-    [StringLength(500)]
+    [StringLength(500, ErrorMessage = "Shënimet mund të kenë maksimumi 500 shkronja")]
     public string? Notes { get; set; }
 
     public bool IsDone { get; set; }

@@ -93,6 +93,9 @@ Dy MCP serverat që do t'i përdorim:
 
    Nëse përgjigjet, je gati.
 
+> 📸 **S1: Chat me përgjigjen e testit.**
+> **Çfarë duhet të shohësh:** një përshëndetje të shkurtër në shqip dhe emrin e modelit (psh. *GPT*, *Claude*). Poshtë kutisë së Chat-it shfaqet zgjedhësi i mënyrës (**Ask / Edit / Agent**) dhe i modelit. Nëse nuk shfaqet asgjë ose del butoni *Sign in*, nuk je i hyrë.
+
 > 💡 **Sqarim:** nëse del "You don't have access to Copilot", zakonisht je futur me llogarinë gabim (psh. një GitHub tjetër). Bëj *Sign out* nga ikona e llogarisë (poshtë majtas në VS Code) dhe hyr me llogarinë e duhur. Student Pack ndonjëherë duhet 1 ditë të aktivizohet plotësisht.
 
 ### Hapi 2: Instalo mjetet për .NET dhe Git
@@ -103,6 +106,10 @@ Hap terminalin në VS Code (`` Ctrl+` ``) dhe kontrollo:
 dotnet --version     # duhet 10.0.x
 git --version
 ```
+
+> **Çfarë duhet të shohësh:** dy rreshta me versione: i pari nis me **10.0.** (numri i fundit mund të ndryshojë), i dyti `git version 2.x`.
+>
+> ![Hapi 2: versionet e dotnet dhe git (nga një ekzekutim real)](img/pjesa1/p1-terminali.png)
 
 Nëse `dotnet` nuk gjendet, instaloje:
 
@@ -135,6 +142,14 @@ dotnet run
 
 Terminali shfaq një adresë si `http://localhost:5xxx`. Hape në shfletues: duhet të shohësh faqen e shabllonit. Ndale me `Ctrl+C`.
 
+> **Çfarë duhet të shohësh:** `The template "ASP.NET Core Web App (Model-View-Controller)" was created successfully.`, pastaj `Now listening on: http://localhost:5xxx` dhe `Application started`. Paralajmërimi i verdhë **`Failed to determine the https port for redirect`** është normal kur nisim vetëm me HTTP: mos e kërko si gabim.
+>
+> ![Hapi 3: dotnet new mvc dhe dotnet run (nga një ekzekutim real)](img/pjesa1/p1-dotnet-new.png)
+>
+> Në shfletues hapet faqja e shabllonit me titullin **Welcome**:
+>
+> ![Hapi 3: faqja e shabllonit MVC (nga një ekzekutim real)](img/pjesa1/p1-shablloni.png)
+
 Pastaj **fshije** folderin `MyMvcApp` (ose lëre mënjanë): projektin e vërtetë do ta krijojë Copilot në Hapin 6. Struktura e një projekti ASP.NET Core është shpjeguar te [University, Pjesa 1, seksioni 0](../Core10/University/Pjesa1.md#0-hyrje-si-duket-një-projekt-aspnet-core-10).
 
 ### Hapi 4: Lidh GitHub MCP
@@ -161,6 +176,12 @@ Pastaj **fshije** folderin `MyMvcApp` (ose lëre mënjanë): projektin e vërtet
    ```
 
    Copilot kërkon leje për të thirrur mjetin. Lexo dhe trego **Allow**.
+
+> 📸 **S2: lista e mjeteve të GitHub MCP dhe përgjigjja e Copilot.**
+> **Çfarë duhet të shohësh:**
+> - Sipër `"github"` në `mcp.json`: pas klikimit **Start** shkruan **Running** dhe numrin e mjeteve (psh. *40+ tools*). Nëse shkruan **Error**, kliko mbi të për log-un.
+> - Te **Configure Tools**: një grup **github** me mjete si `get_me`, `search_repositories`, `create_repository`, `create_branch`, `create_pull_request`.
+> - Në Chat: një kuti *Run `get_me`* (ose ngjashëm) me butonin **Allow**, pastaj emrin tënd të përdoruesit dhe 3 repo. Nëse Copilot përgjigjet pa thirrur asnjë mjet ("nuk kam qasje..."), je në **Ask** dhe jo në **Agent**.
 
 > 💡 **Sqarim:** `"type": "http"` do të thotë se serveri ndodhet në internet (GitHub e mban për ty) dhe nuk instalon asgjë në kompjuterin tënd. Autorizimi bëhet me llogarinë tënde GitHub, ndaj Copilot mund të bëjë vetëm atë që llogaria jote ka të drejtë ta bëjë. **Asnjëherë** mos vendos token ose fjalëkalim në `mcp.json`.
 
@@ -284,6 +305,9 @@ Para se të shkruash kod, më trego planin me hapat dhe skedarët që do i krijo
 4. Copilot fillon të krijojë skedarët dhe të ekzekutojë komanda (`dotnet new`, `dotnet add package`, `dotnet build`). Për **çdo komandë terminali** kërkon leje. **Lexoje komandën** para se ta lejosh.
 5. Në fund, skedarët e krijuar shfaqen në Explorer dhe te **Source Control** (ikona e degëzimit). Mund të zgjedhësh **Keep** (i mban të gjitha) ose **Undo** (i kthen).
 
+> 📸 **S3: prompti kryesor dhe plani i Copilot.**
+> **Çfarë duhet të shohësh:** para se të krijojë skedarë, Copilot shkruan një listë hapash (psh. *1. dotnet new mvc, 2. shto EF Core SQLite, 3. krijo modelin..., 4. ...*) dhe **ndalet** duke pritur përgjigjen tënde, sepse ia ke kërkuar këtë në prompt. Pas "vazhdo" shfaqen kutitë **Run command** me butonin **Allow** për çdo komandë, dhe në fund lista e skedarëve të ndryshuar me **Keep / Undo**. Nëse Copilot nuk ndalet te plani, prompti yt nuk e kërkonte qartë.
+
 > 💡 **Sqarim:** Agent është "i durueshëm": nëse `dotnet build` jep gabim, ai e lexon gabimin vetë dhe provon ta rregullojë. Kjo është një nga arsyet pse Agent është shumë më i fuqishëm se një chat i zakonshëm, por edhe pse duhet ta kontrollosh: ndonjëherë e "rregullon" gabimin duke fshehur problemin.
 
 ### Hapi 7: Build, Run dhe provo vetë
@@ -302,6 +326,17 @@ Hape adresën në shfletues dhe kalo këtë listë kontrolli:
 - [ ] E fshij një rekord (me konfirmim)
 - [ ] E ndez përsëri aplikacionin: të dhënat janë ende aty (SQLite)
 
+> 📸 **S4: aplikacioni që punon, me të dhëna.**
+> **Çfarë duhet të shohësh:** një tabelë me 2–3 rekorde, butonat për ndryshim/fshirje dhe titullin e aplikacionit tënd (jo "MyMvcApp" ose "Home Page"). Shembulli ynë, Todo, duket kështu:
+>
+> ![Hapi 7: lista me të dhëna në aplikacionin shembull (nga një ekzekutim real)](img/pjesa1/p1-lista.png)
+>
+> Me formën bosh duhet të shfaqet mesazhi i validimit **në shqip**, pa e rifreskuar faqen (validim në klient):
+>
+> ![Hapi 7: mesazhi i validimit (nga një ekzekutim real)](img/pjesa1/p1-validimi.png)
+>
+> Nëse mesazhi del në anglisht (psh. *"The Title field is required."*), atributi në model nuk ka `ErrorMessage`. Kjo është gjetje e mirë për Hapin 8.
+
 Nëse diçka dështon, **mos u mundo ta rregullosh vetë menjëherë**. Kopjo gabimin në Chat:
 
 ```
@@ -318,12 +353,17 @@ Hap **Source Control** dhe lexo çdo skedar të krijuar. Pyet veten dhe Copilot-
 |---|---|
 | **Kuptim** | E kuptoj çdo rresht? Nëse jo: `Ask`: *"Shpjegom çfarë bën Program.cs rresht për rresht"* |
 | **Siguria e formave** | Të gjitha POST kanë `[ValidateAntiForgeryToken]`? Përdoret `[Bind]` ose DTO, jo modeli i plotë? |
-| **Validimi** | Janë atributet `[Required]`, `[StringLength]` në model? |
+| **Validimi** | Janë atributet `[Required]`, `[StringLength]` në model? A kanë të gjitha `ErrorMessage` në shqip? (Copilot shpesh e harron te `[StringLength]` dhe mesazhi del në anglisht.) |
 | **Sekretet** | Nuk ka fjalëkalime ose çelësa të shkruar në kod? |
 | **Rrjedha** | `async/await` përdoret saktë me bazën e të dhënave? |
 | **Pastërtia** | Ka skedarë që nuk duhen (të mbetur, të padobishëm)? |
 
-**Detyrë e vogël:** kërko nga Copilot **një veçori të re** me prompt të veçantë (psh. kërkim sipas titullit, filtër "vetëm të pakryerat", ose një fushë e re) dhe krahasoje diff-in para dhe pas. Kjo ushtron ciklin prompt → kod → rishikim.
+**Detyrë e vogël:** kërko nga Copilot **një veçori të re** me prompt të veçantë (psh. filtër "vetëm të pakryerat", renditje sipas datës, ose një fushë e re) dhe krahasoje diff-in para dhe pas. Kjo ushtron ciklin prompt → kod → rishikim.
+
+> ℹ️ **Mos zgjidh kërkimin (search) këtu.** Kërkimin dhe filtrimin i ruajmë për [Pjesën 3](Pjesa3.md), ku i ndërtojmë me Spec Kit dhe i krahasojmë me promptin e drejtpërdrejtë.
+
+> 📸 **S5: një korrigjim yti.**
+> **Çfarë duhet të shohësh:** promptin ku i thua Copilot-it çfarë të ndryshojë (psh. *"Shto ErrorMessage në shqip te [StringLength]"*) dhe diff-in me të kuqe/të gjelbër që e tregon ndryshimin. Ky screenshot tregon që e ke lexuar kodin, jo vetëm e ke pranuar.
 
 ### Hapi 9: Ruaje kodin në GitHub me MCP
 
@@ -348,10 +388,12 @@ Copilot do të thërrasë mjetin e GitHub MCP (krijimi i repo-s) dhe pastaj koma
 **9c. Dega e re dhe Pull Request:**
 
 ```
-Krijo një degë të re "feature/kerkimi", shto një veçori kërkimi sipas titullit,
+Krijo një degë të re "feature/renditja", shto renditje të listës sipas datës (më të rejat sipër),
 bëj commit me mesazh të qartë dhe push. Pastaj përdor GitHub MCP për të hapur një Pull Request
 drejt main me përshkrim të shkurtër të ndryshimit.
 ```
+
+Nëse aplikacioni yt s'ka fushë date, zgjidh një veçori tjetër të vogël (psh. filtër "vetëm të pakryerat"), por **jo kërkim**: ai vjen në Pjesën 3.
 
 **9d. Verifiko në github.com:**
 
@@ -361,17 +403,28 @@ drejt main me përshkrim të shkurtër të ndryshimit.
 
 Bëje **Merge** të PR-së (në GitHub), pastaj në terminal: `git checkout main` dhe `git pull`.
 
+> 📸 **S6: repo-ja dhe PR-ja e bashkuar.**
+> **Çfarë duhet të shohësh:**
+> - Faqja e repo-s: folderët `Controllers`, `Models`, `Views`, skedari `.gitignore`, dhe **asnjë** `bin/`, `obj/` ose `.db`.
+> - Faqja e PR-së: titulli, përshkrimi që e shkroi Copilot, dhe etiketa vjollcë **Merged**. Te *Files changed* shihen vetëm skedarët e veçorisë së re.
+> - Nëse PR-ja ka 50+ skedarë, ke bërë commit `bin/obj`: shih [Gabime të shpeshta](#5-gabime-të-shpeshta).
+
 > 💡 **Sqarim:** pse e bëjmë me **degë + PR** dhe jo me commit direkt në `main`? Sepse kështu punohet në ekipe reale: ndryshimi shihet para se të bashkohet. Dhe me AI është edhe më e rëndësishme: PR-ja është vendi ku njeriu e rishikon kodin e gjeneruar.
 
 ### Hapi 10: Screenshots për dorëzim
 
-Ruaj këto screenshots (do të dorëzohen në Classroom):
+Ruaj këto screenshots (do të dorëzohen në Classroom). Çdo hap e ka shënuar me 📸 dhe me kutinë **Çfarë duhet të shohësh**:
 
-1. Copilot Chat me përgjigjen e testit (Hapi 1) dhe lista e mjeteve të GitHub MCP (Hapi 4)
-2. **Prompti kryesor** dhe plani që Copilot propozoi (Hapi 5–6)
-3. Aplikacioni që punon në shfletues (listë me të dhëna)
-4. Një ndryshim ku **ti e korrigjove Copilot-in** (prompti i korrigjimit + rezultati)
-5. Repo-ja në GitHub dhe **Pull Request-i i bashkuar**
+| # | Çka | Hapi |
+|---|---|---|
+| **S1** | Copilot Chat me përgjigjen e testit | 1 |
+| **S2** | Lista e mjeteve të GitHub MCP dhe përgjigjja me përdoruesin tënd | 4 |
+| **S3** | **Prompti kryesor** dhe plani që Copilot propozoi | 5–6 |
+| **S4** | Aplikacioni që punon në shfletues (listë me të dhëna) | 7 |
+| **S5** | Një ndryshim ku **ti e korrigjove Copilot-in** (prompti + diff-i) | 8 |
+| **S6** | Repo-ja në GitHub dhe **Pull Request-i i bashkuar** | 9 |
+
+> Fotot në këtë dokument janë nga një ekzekutim real i shembullit Todo. Te ti titulli, fushat dhe ngjyrat do të ndryshojnë: kjo është në rregull.
 
 ---
 
@@ -398,6 +451,8 @@ Ruaj këto screenshots (do të dorëzohen në Classroom):
 | `git push` kërkon hyrje | Git nuk ka kredenciale për GitHub | VS Code hap dritaren e hyrjes në GitHub; kryeje dhe provo përsëri |
 | `bin/` ose `obj/` në GitHub | mungon `.gitignore` | Shto `.gitignore`, pastaj `git rm -r --cached bin obj` dhe commit |
 | Aplikacioni nuk niset: "address already in use" | procesi i kaluar po punon ende | Mbylle terminalin e vjetër ose ndrysho portin |
+| Mesazhi i validimit del në anglisht ("The field ... must be a string with a maximum length of ...") | atributi `[StringLength]` ose `[Range]` nuk ka `ErrorMessage` | Shto `ErrorMessage = "..."` në shqip në çdo atribut validimi |
+| "Failed to determine the https port for redirect" | aplikacioni po punon vetëm me HTTP | Paralajmërim normal gjatë zhvillimit; mund ta injorosh |
 
 ---
 
@@ -501,7 +556,7 @@ E vë re gjatë rishikimit të diff-it, e refuzoj ndryshimin (Undo) dhe i them C
 |---|---|
 | **Linku i repo-s në GitHub** | publike, me kodin dhe `.gitignore`, pa `bin/obj/*.db` |
 | **Linku i Pull Request-it të bashkuar** | me përshkrim të qartë |
-| **Screenshots** | 5 screenshots nga Hapi 10 |
+| **Screenshots** | 6 screenshots (S1–S6) nga Hapi 10 |
 | **Reflektim (4–5 fjali)** | çfarë bëri mirë Copilot, çfarë e korrigjove ti, çfarë mësove |
 
 ➡️ Vazhdon te [Pjesa 2: Deploy në Azure me Azure MCP](Pjesa2.md).
