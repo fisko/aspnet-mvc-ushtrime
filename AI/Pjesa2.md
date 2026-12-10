@@ -46,6 +46,8 @@ Aplikacioni juaj tani punon vetëm në kompjuterin tuaj (`localhost`). Që ta sh
 
 > 💡 **Sqarim:** Azure for Students dhe GitHub Student Pack janë **dy programe të ndara**, me regjistrim të ndarë. Student Pack ju dha Copilot; Azure for Students ju jep kreditin për Azure. Nëse verifikimi me emailin e UNT dështon, më shkruani menjëherë në Classroom.
 
+> 🔁 **Nëse nuk arrin ta aktivizosh Azure:** më njofto në Classroom. Kryej Hapin 4 (`dotnet publish`) dhe aq sa mundesh nga Hapat 2–3, pastaj kalo te [Pjesa 3](Pjesa3.md), e cila ka alternativën **"vetëm CI"** pa Azure (Hapi 12). Screenshots S3–S6 zëvendësohen me ato të alternativës.
+
 ### Hapi 2: Instalo Azure CLI dhe Azure Developer CLI
 
 Në terminal:
@@ -64,6 +66,12 @@ az account show --query "{emri:name, id:id}" -o table
 
 `az login` hap shfletuesin. Hyni me llogarinë e Azure for Students. Komanda e dytë duhet të shfaqë subscription-in **Azure for Students**.
 
+> **Çfarë duhet të shohësh:** `az --version` tregon `azure-cli 2.x` dhe `azd version` tregon `azd version 1.x`. Pas `az login` dhe `az account show` del një tabelë me kolonat **Emri** dhe **Id**, ku emri është **Azure for Students**. Nëse shfaqet emër tjetër (psh. subscription i punës), ndërroje me `az account set --subscription "Azure for Students"`.
+>
+> ![Hapi 2: versionet e az dhe azd (nga një ekzekutim real)](img/pjesa2/p2-cli.png)
+>
+> Nëse del mesazh që ka version më të ri (*update available*), nuk është gabim.
+
 ### Hapi 3: Instalo dhe lidh Azure MCP
 
 1. **Extensions** → kërko **Azure MCP Server** → *Install*. (Rruga alternative: shtoje manualisht në `.vscode/mcp.json`, shih më poshtë; kërkon të kesh [Node.js LTS](https://nodejs.org) të instaluar.)
@@ -75,6 +83,9 @@ az account show --query "{emri:name, id:id}" -o table
    ```
 
    Nëse nuk të hyn automatikisht, Copilot të kërkon të kyçesh në Azure përmes shfletuesit. Nëse je kyçur me `az login`, zakonisht nuk të kërkon sërish.
+
+> 📸 **S1: mjetet e Azure MCP dhe rezultati i testit.**
+> **Çfarë duhet të shohësh:** te **Configure Tools** një grup **Azure MCP** me dhjetëra mjete (`subscription_list`, `group_list`, `appservice`, `deploy`...). Në Chat: kutia **Allow** për mjetin, pastaj një listë me subscription-in **Azure for Students** dhe resource group-et (mund të jetë bosh ose vetëm `NetworkWatcherRG` nëse je i ri). Nëse Copilot përgjigjet me komanda `az` që duhet t'i ekzekutosh vetë, je në **Ask** dhe jo në **Agent**.
 
 Alternativa me `.vscode/mcp.json` (shtohet krah serverit `github` që ke nga Pjesa 1):
 
@@ -108,6 +119,8 @@ Mos ndrysho logjikën e aplikacionit. Më trego çfarë gjete para se të ndrysh
 
 > 💡 **Sqarim:** `dotnet publish -c Release` është komanda që ndërton aplikacionin në formën që ngarkohet në server (skedarët e kompiluar dhe `wwwroot`). Nëse ajo dështon lokalisht, do të dështojë edhe në Azure.
 
+> **Çfarë duhet të shohësh:** në terminal, në fund të `dotnet publish`: `TodoApp -> ...\bin\Release\net10.0\publish\` pa asnjë `error`. Copilot duhet të të japë një listë të shkurtër gjetjesh (psh. *"connection string-u është në appsettings.json, OK; nuk ka sekrete"*) dhe të **presë** para se të ndryshojë diçka.
+
 ### Hapi 5: Kërko planin e deploy-t (pa krijuar asgjë)
 
 ```
@@ -126,6 +139,9 @@ Lexo planin. Pyet veten:
 - Niveli është **F1** (falas)? Nëse del `B1`, `S1` ose `P1v3`, thuaj: *"Përdor vetëm Free F1."*
 - Regjioni është i lejuar për studentët (p.sh. Sweden Central, Poland Central)?
 - Emri i Web App është **unik në botë** (bëhet adresa `emri.azurewebsites.net`).
+
+> 📸 **S2: plani i deploy-t.**
+> **Çfarë duhet të shohësh:** një listë ose tabelë me 4–5 rreshta: `rg-<emri>`, plan **Linux F1** (jo B1/S1/P1v3), Web App me **DOTNETCORE|10.0**, një regjion i lejuar dhe mënyra e deploy-t (`azd up` ose `az webapp deploy`). Copilot **nuk** duhet të ketë thirrur ende asnjë mjet `create`. Nëse ke parë kuti **Allow** për `create` para se ta miratosh planin, ndalo (butoni katror *Stop*) dhe përsërit promptin.
 
 ### Hapi 6: Krijo resurset dhe bëj deploy
 
@@ -147,6 +163,9 @@ Për çdo komandë dhe thirrje mjeti kërkohet leje. **Lexo çfarë po lejon**, 
 
 Nëse Copilot shton skedarë në projekt (p.sh. `azure.yaml` dhe folderi `infra/`), është normale: janë përshkrimi i resurseve si kod. Rishikoji dhe ruaji në GitHub me PR (Hapi 8).
 
+> 📸 **S3: dritarja e miratimit.**
+> **Çfarë duhet të shohësh:** një kuti në Chat me emrin e mjetit ose komandën e plotë (psh. `az webapp create --name ... --plan ... --runtime "DOTNETCORE:10.0"`) dhe butonat **Allow** / **Skip**. Lexo parametrat: emri, `--sku F1`, regjioni. Deploy-i zgjat 2–5 minuta; në fund Copilot shkruan adresën `https://<emri>.azurewebsites.net`.
+
 ### Hapi 7: Verifiko që punon
 
 1. Hape adresën në shfletues dhe provo **CRUD**: shto, ndrysho, fshi.
@@ -159,6 +178,11 @@ Nëse Copilot shton skedarë në projekt (p.sh. `azure.yaml` dhe folderi `infra/
    ```
 
 > 💡 **Sqarim:** ndonjëherë faqja e parë ngarkohet ngadalë (30–60 sekonda). Plani falas F1 e "fle" aplikacionin kur nuk përdoret dhe e zgjon në kërkesën e parë. Nuk është gabim.
+
+> 📸 **S4: resource group-i në portal.** 📸 **S5: aplikacioni live.**
+> **Çfarë duhet të shohësh:**
+> - Në portal, te `rg-<emri>`: **dy** resurse, një me llojin *App Service plan* dhe një me llojin *App Service*, në të njëjtin regjion. Nëse ke përdorur `azd`, mund të ketë edhe *Log Analytics* / *Application Insights*: pyet Copilot-in pse u krijuan.
+> - Në shfletues: shiriti i adresës tregon `https://<emri>.azurewebsites.net` (jo `localhost`) dhe lista e aplikacionit tënd. Shto një rekord: duhet të ruhet edhe pas rifreskimit.
 
 ### Hapi 8: Ndrysho, ruaj në GitHub dhe ri-deploj
 
@@ -175,6 +199,9 @@ Ky është cikli real i punës:
 
 5. Rifresko adresën në shfletues: ndryshimi duhet të duket.
 
+> 📸 **S6: ndryshimi i ri në Azure.**
+> **Çfarë duhet të shohësh:** faqja në `azurewebsites.net` me ndryshimin e ri (psh. *"Gjithsej: 3"*). Nëse ndryshimi nuk duket, provo `Ctrl+F5`; nëse ende jo, pyet Copilot-in nëse deploy-i u krye mbi degën `main` të përditësuar.
+
 ### Hapi 9: Pastrimi
 
 Resurset në planin F1 janë falas, por për zakon të mirë **fshijini kur nuk ju duhen më**. Mbajini derisa të vlerësohet detyra (që ta shoh), pastaj:
@@ -187,12 +214,16 @@ Konfirmo **vetëm** pasi ta kesh lexuar listën. Verifiko në portal që grupi n
 
 ### Hapi 10: Screenshots për dorëzim
 
-1. Lista e mjeteve të **Azure MCP** në Chat dhe rezultati i komandës së testit (Hapi 3)
-2. **Plani i deploy-t** që propozoi Copilot (Hapi 5)
-3. Dritarja ku **miraton** një veprim të Azure MCP (Hapi 6)
-4. **Resource group-i në portal** me App Service plan dhe Web App
-5. Aplikacioni **live** në shfletues (shihet adresa `azurewebsites.net`)
-6. Ndryshimi i ri i ri-deploj-uar (Hapi 8)
+| # | Çka | Hapi |
+|---|---|---|
+| **S1** | Lista e mjeteve të **Azure MCP** në Chat dhe rezultati i komandës së testit | 3 |
+| **S2** | **Plani i deploy-t** që propozoi Copilot | 5 |
+| **S3** | Dritarja ku **miraton** një veprim të Azure MCP | 6 |
+| **S4** | **Resource group-i në portal** me App Service plan dhe Web App | 7 |
+| **S5** | Aplikacioni **live** në shfletues (shihet adresa `azurewebsites.net`) | 7 |
+| **S6** | Ndryshimi i ri i ri-deploj-uar | 8 |
+
+> ⚠️ **Mos shfaq ID-në e subscription-it** ose emailin në screenshots. Prije ose mbuloje para se ta dorëzosh.
 
 ---
 
@@ -314,7 +345,7 @@ Sot: kodi ruhet në GitHub me PR dhe pastaj deplojohet manualisht (me Copilot) n
 |---|---|
 | **Linku i repo-s në GitHub** | kodi final (me PR-të e bashkuara) |
 | **Linku i aplikacionit në Azure** | `https://<emri>.azurewebsites.net`, duhet të punojë gjatë vlerësimit |
-| **Screenshots** | 5 nga Pjesa 1 + 6 nga Pjesa 2 |
+| **Screenshots** | 6 nga Pjesa 1 (S1–S6) + 6 nga Pjesa 2 (S1–S6) |
 | **Reflektim (6–8 fjali)** | çfarë bëri mirë AI, ku gabonte, çfarë korrigjove ti, çfarë do bësh ndryshe herën tjetër |
 
 **Vlerësimi (orientues):**

@@ -386,6 +386,19 @@ Pastaj:
 2. Te **Actions** në GitHub shiko ekzekutimin: të gjitha hapat të jenë të gjelbër.
 3. Bëj një ndryshim të vogël (p.sh. një tekst), PR, bashkoje; pas 2–3 minutash ndryshimi duhet të jetë live pa e bërë ti deploy-n.
 
+> 🔁 **Alternativa pa Azure (vetëm CI).** Nëse s'ke më kredit Azure, Web App-i është fshirë, ose autentikimi (OIDC/publish profile) nuk punon në llogarinë tënde, bëj vetëm **CI**: workflow që teston çdo PR, pa deploy. Kërkoji Copilot-it:
+>
+> ```
+> Krijo një workflow GitHub Actions (.github/workflows/ci.yml) që ekzekutohet në çdo
+> push dhe pull_request te main: checkout, setup-dotnet 10.0.x, restore, build -c Release,
+> dotnet test për projektin e testeve, dhe dotnet publish -c Release --no-build.
+> Pa deploy dhe pa asnjë sekret.
+> ```
+>
+> Pastaj hap një PR: te faqja e PR-së duhet të shfaqet kontrolli **build-test** me ✔ të gjelbër. Provoje edhe me një test që dështon me qëllim: kontrolli bëhet ❌ i kuq, që tregon pse CI ia vlen. Pastaj ktheje testin.
+>
+> Me këtë rrugë **S24 dhe S26 nuk duhen**. Në vend të tyre bëj **S24b:** kontrolli ❌ i kuq në PR kur testi dështon, dhe **S26b:** aplikacioni lokal (`dotnet run`) me login që punon. Shembulli i plotë është te repo-ja demo [todoapp-sdd-demo](https://github.com/fisko/todoapp-sdd-demo/blob/feature/spec-kit/.github/workflows/ci.yml).
+
 > 📸 **S23: `deploy.yml` në GitHub.** 📸 **S24: Settings → Secrets.** 📸 **S25: Actions e gjelbër.** 📸 **S26: ndryshimi live.**
 > **Çfarë duhet të shohësh:**
 > - **S23:** workflow me `on: push` te `main` dhe hapat checkout, setup-dotnet, restore, build, test, publish, deploy. Asnjë fjalëkalim brenda.
@@ -420,6 +433,8 @@ Pastaj:
    10. tabela e krahasimit A/B e plotësuar (S21)
    11. Secrets pa vlera (S24) dhe ekzekutimi i gjelbër i **GitHub Actions** (S25)
    12. ndryshimi live pas auto-deploy (S26)
+
+   *Pa Azure (vetëm CI): në vend të S24 dhe S26 dorëzo S24b (kontrolli i kuq në PR) dhe S26b (aplikacioni lokal me login).*
 
    **Këshilla:** prit vetëm pjesën e rëndësishme të ekranit, dhe **mos shfaq kurrë sekrete, fjalëkalime ose publish profile** (fsheh ose mbulo vlerat para se ta ruash foton).
 
@@ -554,7 +569,7 @@ SDD ia vlen për funksione të mëdha ose të rëndësishme (autentikim, pagesa)
 | Çfarë | Detaje |
 |---|---|
 | **Linku i repo-s** | me folderët `specs/` dhe `.specify/`, PR-të e bashkuara dhe workflow-n në `.github/workflows/` |
-| **Linku i aplikacionit në Azure** | me login që punon (jep emrin e një përdoruesi test; **jo** fjalëkalimin e administratorit) |
+| **Linku i aplikacionit në Azure** | me login që punon (jep emrin e një përdoruesi test; **jo** fjalëkalimin e administratorit). **Pa Azure:** shkruaj në README si niset lokalisht (`dotnet run`, `dotnet user-secrets` për adminin) dhe dorëzo S26b |
 | **Screenshots** | minimumi 17 të Pjesës 3 (nga S1–S26, shih Hapin 13), plus ato të Pjesëve 1 dhe 2 |
 | **Tabela A/B** | e plotësuar (Hapi 11) |
 | **Reflektim (8–10 fjali)** | kur do përdorje SDD dhe kur prompt të drejtpërdrejtë; çfarë të befasoi te spec-i; çfarë gabonte AI; çfarë korrigjove ti |
@@ -566,7 +581,7 @@ SDD ia vlen për funksione të mëdha ose të rëndësishme (autentikim, pagesa)
 | Specifikimi i mirë: spec, clarify, plan, tasks (në repo) | 25% |
 | Funksioni login me role punon dhe është i sigurt | 25% |
 | Teste xUnit që kalojnë dhe kanë kuptim | 15% |
-| CI/CD me GitHub Actions punon | 15% |
+| CI/CD me GitHub Actions punon (ose vetëm CI, nëse s'ke Azure) | 15% |
 | Krahasimi A/B dhe reflektimi | 20% |
 
 ⬅️ [Kthehu te Pjesa 2](Pjesa2.md)
